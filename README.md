@@ -14,12 +14,9 @@ npm ci && npm run build
 
 The output lands in `dist/`. `npm run build` also runs the token check before the build and `scripts/check-dist.mjs` after it. The checks fail the build when a page would break the site's promises: a request to another host, an inline script or style (the Content-Security-Policy allows none), a missing canonical or hreflang link, a broken internal link or asset, an exclamation mark in an h1 to h3, an over-budget group of files (English root HTML over 320 KB, the HTML of one locale folder over 160 KB, or shared CSS, JS and fonts over 192 KB; screenshots and social images excluded), a locale without its six pages, the App Store placeholder on a page (see below), or a weakened `_headers` file. It also writes the right `Sitemap:` line into `dist/robots.txt`.
 
-### The iPhone app: hidden until it is in the App Store
+### The iPhone app
 
-Device sync is announced since the 1.4.1 desktop release. The iPhone app is not live yet, so commit `1537186` ("site: hide the iPhone app until the App Store has it") takes its sections, buttons and mentions off the pages; the `phone.*` texts stay in the dictionaries. When the app is live:
-
-1. `git revert 1537186` (brings back the iPhone section, the download card, the Help section, the App Store button for iPhone visitors and the wording that names the iPhone).
-2. Put the App Store address into `appStoreUrl` in `src/config.ts`, then follow steps 2, 5, 6 and 7 below.
+The iPhone app is live in the App Store since 2026-12-03 (`appStoreUrl` in `src/config.ts`). Commit `1537186` had hidden it while it was in review; its revert brought back the iPhone section, the download card, the Help section and the App Store button for iPhone visitors. The landing picture is `public/screenshots/phone-overview.png`, the English overview shot from the App Store listing (sample data).
 
 The plain build refuses to pass while any page carries the App Store placeholder (the `release-links` check). `npm run build:prerelease` (sets `MOONY_PRERELEASE=1`) lets the placeholder through for previews only. The steps, in this order:
 
