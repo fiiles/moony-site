@@ -106,7 +106,7 @@ test('a good site passes every check and robots.txt gets the configured sitemap'
   try {
     const r = run(s);
     assert.equal(r.status, 0, r.out);
-    assert.equal((r.out.match(/^PASS /gm) ?? []).length, 15, r.out);
+    assert.equal((r.out.match(/^PASS /gm) ?? []).length, 16, r.out);
     assert.match(readFileSync(join(s.dist, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/example\.test\/sitemap-index\.xml$/m);
   } finally {
     rmSync(s.root, { recursive: true, force: true });
@@ -519,4 +519,74 @@ test('cloudflare-files fires on a _redirects line without a destination or with 
   const rewrite = (content) => (s) => { s.put('_redirects', content); writeFileSync(join(s.publicDir, '_redirects'), content); };
   assertFires('cloudflare-files', rewrite('/only-a-source\n'));
   assertFires('cloudflare-files', rewrite('/a /b moved\n'));
+});
+
+// ---- media (the hero recording)
+
+/** A JPEG header jpegSize can read (see scripts/media-files.test.mjs). */
+const tinyJpeg = (width, height) => Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0xff, 0xc0, 0x00, 0x11, 0x08, height >> 8, height & 255, width >> 8, width & 255, 0x03, 0x01, 0x22, 0x00, 0x02, 0x11, 0x01, 0x03, 0x11, 0x01, 0xff, 0xd9]);
+const GOOD_FLAGS = 'autoplay muted loop playsinline preload="metadata" data-motion';
+const guardTag = (base, attrs = '') => `<script src="${base}js/motion.js"${attrs}></script>`;
+const videoTag = (base, { flags = GOOD_FLAGS, size = 'width="8" height="6"', src = `${base}video/hero-loop-en.mp4`, poster = `${base}video/hero-loop-en-poster.jpg` } = {}) =>
+  `<video src="${src}" poster="${poster}" ${size} ${flags}></video>`;
+
+/** The home page with a recording; every part can be swapped for a broken one. */
+function withVideo(s, { head = guardTag(s.base), body = `<h1>Home</h1>${videoTag(s.base)}`, video = 'v'.repeat(1024), poster = tinyJpeg(8, 6) } = {}) {
+  s.put('js/motion.js', '(function () { document.title = "m"; })();');
+  s.put('video/hero-loop-en.mp4', video);
+  s.put('video/hero-loop-en-poster.jpg', poster);
+  s.put('index.html', page({ base: s.base, extra: head, body }));
+}
+
+test('media passes a well-formed recording and counts it', () => {
+  for (const base of ['/', '/preview/']) {
+    const s = site(base);
+    try {
+      withVideo(s);
+      const r = run(s);
+      assert.equal(r.status, 0, r.out);
+      assert.match(r.out, /PASS media: 1 video/, r.out);
+    } finally { rmSync(s.root, { recursive: true, force: true }); }
+  }
+});
+
+test('media fires on a video without autoplay, muted, loop, playsinline or data-motion, or with another preload', () => {
+  for (const drop of ['autoplay ', 'muted ', 'loop ', 'playsinline ', ' data-motion']) {
+    assertFires('media', (s) => withVideo(s, { body: `<h1>Home</h1>${videoTag(s.base, { flags: GOOD_FLAGS.replace(drop, '') })}` }));
+  }
+  assertFires('media', (s) => withVideo(s, { body: `<h1>Home</h1>${videoTag(s.base, { flags: GOOD_FLAGS.replace('metadata', 'auto') })}` }));
+});
+
+test('media fires when width and height are missing or differ from the poster', () => {
+  assertFires('media', (s) => withVideo(s, { body: `<h1>Home</h1>${videoTag(s.base, { size: '' })}` }));
+  assertFires('media', (s) => withVideo(s, { body: `<h1>Home</h1>${videoTag(s.base, { size: 'width="10" height="6"' })}` }));
+});
+
+test('media fires when js/motion.js is missing, twice, deferred, async, a module or after the video', () => {
+  assertFires('media', (s) => withVideo(s, { head: '' }));
+  assertFires('media', (s) => withVideo(s, { head: guardTag(s.base) + guardTag(s.base) }));
+  assertFires('media', (s) => withVideo(s, { head: guardTag(s.base, ' defer') }));
+  assertFires('media', (s) => withVideo(s, { head: guardTag(s.base, ' async') }));
+  assertFires('media', (s) => withVideo(s, { head: guardTag(s.base, ' type="module"') }));
+  assertFires('media', (s) => withVideo(s, { head: '', body: `<h1>Home</h1>${videoTag(s.base)}${guardTag(s.base)}` }));
+});
+
+test('media fires on a video over 3 MB and on a poster over 300 KB, and names the file', () => {
+  assertFires('media', (s) => withVideo(s, { video: 'v'.repeat(3 * 1024 * 1024 + 1) }));
+  assertFires('media', (s) => withVideo(s, { poster: Buffer.concat([tinyJpeg(8, 6), Buffer.alloc(300 * 1024)]) }));
+});
+
+test('external-requests fires on a recording or a poster from another host', () => {
+  assertFires('external-requests', (s) => withVideo(s, { body: `<h1>Home</h1>${videoTag(s.base, { src: 'https://cdn.example.org/a.mp4' })}` }));
+  assertFires('external-requests', (s) => withVideo(s, { body: `<h1>Home</h1>${videoTag(s.base, { poster: 'https://cdn.example.org/a.jpg' })}` }));
+});
+
+test('size-budget leaves the video folder out, like screenshots', () => {
+  const s = site();
+  try {
+    withVideo(s, { video: 'v'.repeat(2900 * 1024) });
+    s.put('video/notes.js', '/* ' + 'x'.repeat(200 * 1024) + ' */');
+    const r = run(s);
+    assert.equal(r.status, 0, r.out);
+  } finally { rmSync(s.root, { recursive: true, force: true }); }
 });

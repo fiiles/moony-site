@@ -6,6 +6,7 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { jpegSize } from '../src/lib/media-files.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dist = resolve(process.env.DIST_DIR || resolve(here, '../dist'));
@@ -26,14 +27,15 @@ const LOCALE_PAGES = ['', 'download/', 'help/', 'ai-integration/', 'site-privacy
 
 /** Pages that exist in English only: they carry the `en` and `x-default` alternates and no other language. */
 const ENGLISH_ONLY = new Set(['privacy/', 'security/', 'changelog/']);
-/** Size limits (HTML, CSS, JS and fonts; the screenshot and social images do not count): the English root HTML, each locale folder's HTML, and the files all pages share. */
+/** Size limits (HTML, CSS, JS and fonts; the screenshot, video and social images do not count): the English root HTML, each locale folder's HTML, and the files all pages share. */
 const BUDGET_ENGLISH_HTML = 320 * 1024;
 const BUDGET_LOCALE_HTML = 160 * 1024;
 const BUDGET_SHARED = 192 * 1024;
 const BUDGET_EXTENSIONS = new Set(['.html', '.css', '.js', '.mjs', '.woff', '.woff2', '.ttf', '.otf']);
-const BUDGET_EXCLUDED = ['screenshots/', 'og/'];
+const BUDGET_EXCLUDED = ['screenshots/', 'video/', 'og/'];
 
 // ---------------------------------------------------------------- helpers
+const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
 
 const posixRel = (file) => relative(dist, file).split(sep).join('/');
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
@@ -296,6 +298,59 @@ check('local-assets', () => {
   return { problems, summary: 'every stylesheet, script, image, font and icon a page references exists' };
 });
 
+/** Per-file caps for the hero recording in video/: the spec's "about 1.5 MB" with room, and a poster that is a picture, not a second video. */
+const VIDEO_FILE_MAX = 3 * 1024 * 1024;
+const POSTER_FILE_MAX = 300 * 1024;
+
+check('media', () => {
+  // The hero recording: muted, looping, inline, started by the autoplay attribute, held on its poster by js/motion.js
+  // (a classic script that runs before the video can start) when the visitor asks for reduced motion, and sized by its
+  // poster so the page does not shift. Where the files come from is external-requests' job; that they exist, local-assets'.
+  const problems = [];
+  const guard = `${basePath}js/motion.js`;
+  let videos = 0;
+  for (const p of pages) {
+    const list = p.tags.filter((t) => t.name === 'video');
+    if (list.length === 0) continue;
+    const order = [...p.raw.matchAll(/<(script|video)\b([^>]*)>/gi)].map((m) => ({ name: m[1].toLowerCase(), attrs: parseAttrs(m[2]) }));
+    const isGuard = (t) => t.name === 'script' && t.attrs.src === guard;
+    const guards = order.filter(isGuard);
+    if (guards.length !== 1) problems.push(`${p.rel}: ${guards.length} <script src="${guard}"> tags, expected 1 on a page with a video`);
+    else {
+      if (order.findIndex(isGuard) > order.findIndex((t) => t.name === 'video')) problems.push(`${p.rel}: js/motion.js is loaded after the video`);
+      for (const bad of ['defer', 'async']) if (bad in guards[0].attrs) problems.push(`${p.rel}: js/motion.js has ${bad}, it must run before the video can start`);
+      if (guards[0].attrs.type !== undefined) problems.push(`${p.rel}: js/motion.js has type="${guards[0].attrs.type}", it must be a classic script`);
+    }
+    for (const { attrs } of list) {
+      videos++;
+      for (const flag of ['autoplay', 'muted', 'loop', 'playsinline', 'data-motion']) if (!(flag in attrs)) problems.push(`${p.rel}: <video> lacks ${flag}`);
+      if (attrs.preload !== 'metadata') problems.push(`${p.rel}: <video> has preload="${attrs.preload ?? ''}", expected "metadata"`);
+      if (!attrs.src) problems.push(`${p.rel}: <video> has no src`);
+      const width = Number(attrs.width);
+      const height = Number(attrs.height);
+      const sized = Number.isInteger(width) && Number.isInteger(height) && width > 0 && height > 0;
+      if (!sized) problems.push(`${p.rel}: <video> needs width and height`);
+      if (!attrs.poster) { problems.push(`${p.rel}: <video> has no poster`); continue; }
+      const poster = resolveLocal(attrs.poster, p.rel);
+      if (!poster.file || !sized) continue; // a missing poster is local-assets' finding, a foreign one external-requests'
+      let size;
+      try { size = jpegSize(readFileSync(join(dist, poster.file))); } catch (error) { problems.push(`${p.rel}: poster ${poster.file}: ${error.message}`); continue; }
+      if (size.width !== width || size.height !== height) problems.push(`${p.rel}: <video> says ${width} × ${height}, its poster ${poster.file} is ${size.width} × ${size.height}`);
+    }
+  }
+  for (const f of files) {
+    const rel = posixRel(f);
+    if (!rel.startsWith('video/')) continue;
+    const size = statSync(f).size;
+    if (/\.mp4$/i.test(rel) && size > VIDEO_FILE_MAX) problems.push(`${rel} is ${kb(size)}, over the ${kb(VIDEO_FILE_MAX)} a video may take`);
+    if (/\.jpe?g$/i.test(rel) && size > POSTER_FILE_MAX) problems.push(`${rel} is ${kb(size)}, over the ${kb(POSTER_FILE_MAX)} a poster may take`);
+  }
+  return {
+    problems,
+    summary: `${videos} video(s) muted, looping, inline, autoplay, preload=metadata, sized by their poster and behind js/motion.js; videos within ${kb(VIDEO_FILE_MAX)}, posters within ${kb(POSTER_FILE_MAX)}`,
+  };
+});
+
 check('headings', () => {
   const problems = [];
   for (const p of pages) {
@@ -334,7 +389,6 @@ check('size-budget', () => {
       else english += size;
     } else shared += size;
   }
-  const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
   const problems = [];
   if (english > BUDGET_ENGLISH_HTML) problems.push(`English HTML totals ${kb(english)}, over the ${kb(BUDGET_ENGLISH_HTML)} budget`);
   for (const [code, size] of perLocale) if (size > BUDGET_LOCALE_HTML) problems.push(`${code} HTML totals ${kb(size)}, over the ${kb(BUDGET_LOCALE_HTML)} budget per locale`);
