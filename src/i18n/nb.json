@@ -387,6 +387,10 @@
     "eyebrow": "Før du begynner",
     "title": "Vanlige spørsmål",
     "items": {
+      "sample": {
+        "q": "Kan jeg prøve Moony uten å legge inn egne data?",
+        "a": "Ja. Ved første oppstart kan du åpne eksempelprofilen til en oppdiktet person med fire års historikk: kontoer, aksjer, krypto, en leilighet med boliglån og forsikringer. Uten passord og uten oppsett. Du kan endre, legge til og slette hva som helst i den. Når du vil begynne med dine egne data, oppretter du en egen profil; ingenting fra eksempelet blir med over."
+      },
       "free": {
         "q": "Er det virkelig gratis?",
         "a": "Ja: Moony har åpen kildekode under AGPL-3.0-lisensen, uten prøveperiode og uten konto."
@@ -425,6 +429,10 @@
     "title": "Du kan begynne med én konto.",
     "text": "Du trenger ikke legge inn alt på en gang. Ta med andre kontoer og investeringer når du er klar.",
     "steps": [
+      {
+        "title": "Se deg rundt først",
+        "text": "En eksempelprofil med fire års historikk følger med appen."
+      },
       {
         "title": "Opprett profilen din",
         "text": "Velg valuta og passord. Lagre gjenopprettingsnøkkelen."

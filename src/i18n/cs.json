@@ -387,6 +387,10 @@
     "eyebrow": "Před prvním spuštěním",
     "title": "Časté otázky",
     "items": {
+      "sample": {
+        "q": "Můžu si Moony vyzkoušet bez zadávání svých dat?",
+        "a": "Ano. Při prvním spuštění můžete otevřít ukázkový profil smyšlené osoby se čtyřmi roky historie: účty, akcie, krypto, byt s hypotékou a pojištění. Bez hesla a bez nastavování. Cokoli v něm můžete měnit, přidávat i mazat. Až budete chtít začít se svými daty, založíte si vlastní profil; z ukázky se do něj nic nepřenese."
+      },
       "free": {
         "q": "Je to opravdu zdarma?",
         "a": "Ano: Moony je open source pod licencí AGPL-3.0, bez zkušební doby a bez účtu."
@@ -425,6 +429,10 @@
     "title": "Můžete začít s jedním účtem.",
     "text": "Nemusíte zadávat všechno najednou. Další účty a investice přidáte, až budete chtít.",
     "steps": [
+      {
+        "title": "Nejdřív se rozhlédněte",
+        "text": "Ukázkový profil se čtyřmi roky historie je součástí aplikace."
+      },
       {
         "title": "Vytvořte si profil",
         "text": "Zvolte měnu a heslo. Uložte si obnovovací klíč."

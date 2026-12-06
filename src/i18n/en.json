@@ -387,6 +387,10 @@
     "eyebrow": "Before you get started",
     "title": "Frequently asked questions",
     "items": {
+      "sample": {
+        "q": "Can I try Moony without entering my own data?",
+        "a": "Yes. On first launch you can open the sample profile of a made-up person with four years of history: accounts, stocks, crypto, a flat with a mortgage, and insurance. No password and no setup. You can change, add and delete anything in it. When you want to start with your own data, you create your own profile; nothing from the sample is carried over."
+      },
       "free": {
         "q": "Is it really free?",
         "a": "Yes: Moony is open source under the AGPL-3.0 licence, with no trial and no account."
@@ -425,6 +429,10 @@
     "title": "You can start with one account.",
     "text": "There is no need to add everything at once. Bring in other accounts and investments whenever you are ready.",
     "steps": [
+      {
+        "title": "Look around first",
+        "text": "A sample profile with four years of history comes with the app."
+      },
       {
         "title": "Create your profile",
         "text": "Choose your currency and password. Save your recovery key."

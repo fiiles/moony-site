@@ -387,6 +387,10 @@
     "eyebrow": "Innan du kommer igång",
     "title": "Vanliga frågor",
     "items": {
+      "sample": {
+        "q": "Kan jag prova Moony utan att lägga in egna uppgifter?",
+        "a": "Ja. Vid första start kan du öppna exempelprofilen för en påhittad person med fyra års historik: konton, aktier, krypto, en lägenhet med bolån och försäkringar. Utan lösenord och utan inställningar. Du kan ändra, lägga till och ta bort vad som helst i den. När du vill börja med dina egna uppgifter skapar du en egen profil; inget från exemplet följer med."
+      },
       "free": {
         "q": "Är det verkligen gratis?",
         "a": "Ja: Moony har öppen källkod under licensen AGPL-3.0, utan provperiod och utan konto."
@@ -425,6 +429,10 @@
     "title": "Du kan börja med ett enda konto.",
     "text": "Du behöver inte lägga till allt på en gång. Ta med andra konton och investeringar när det passar dig.",
     "steps": [
+      {
+        "title": "Titta dig omkring först",
+        "text": "En exempelprofil med fyra års historik följer med appen."
+      },
       {
         "title": "Skapa din profil",
         "text": "Välj valuta och lösenord. Spara din återställningsnyckel."

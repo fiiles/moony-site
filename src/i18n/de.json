@@ -387,6 +387,10 @@
     "eyebrow": "Bevor Sie loslegen",
     "title": "Häufig gestellte Fragen",
     "items": {
+      "sample": {
+        "q": "Kann ich Moony ausprobieren, ohne eigene Daten einzugeben?",
+        "a": "Ja. Beim ersten Start können Sie das Beispielprofil einer erfundenen Person mit vier Jahren Verlauf öffnen: Konten, Aktien, Krypto, eine Wohnung mit Hypothek und Versicherungen. Ohne Passwort und ohne Einrichtung. Alles darin können Sie ändern, hinzufügen und löschen. Wenn Sie mit Ihren eigenen Daten beginnen möchten, legen Sie ein eigenes Profil an; aus dem Beispiel wird nichts übernommen."
+      },
       "free": {
         "q": "Ist es wirklich kostenlos?",
         "a": "Ja: Moony ist Open Source unter der Lizenz AGPL-3.0, ohne Testzeitraum und ohne Konto."
@@ -425,6 +429,10 @@
     "title": "Sie können mit einem Konto beginnen.",
     "text": "Sie müssen nicht alles auf einmal anlegen. Nehmen Sie weitere Konten und Geldanlagen auf, wann immer Sie so weit sind.",
     "steps": [
+      {
+        "title": "Schauen Sie sich zuerst um",
+        "text": "Ein Beispielprofil mit vier Jahren Verlauf gehört zur App."
+      },
       {
         "title": "Profil erstellen",
         "text": "Wählen Sie Ihre Währung und ein Passwort. Speichern Sie Ihren Wiederherstellungsschlüssel."
