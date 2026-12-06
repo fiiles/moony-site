@@ -56,53 +56,84 @@
     "sampleRest": "Bez registrace a bez hesla, se čtyřmi roky historie. Vlastní profil si založíte, až budete chtít."
   },
   "features": {
-    "overview": {
-      "title": "Víte, jak na tom jste.",
-      "text": "Zůstatky na účtech, hodnota investic i zbývající dluh. V jednom přehledu, který si sestavíte podle sebe.",
+    "money": {
+      "eyebrow": "Cashflow",
+      "title": "Kam mizí peníze",
+      "text": "Přetáhněte do Moony výpisy za celý rok a hned po importu uvidíte, kam peníze odešly: po měsících i po kategoriích.",
       "bullets": [
-        "Majetek a dluhy pohromadě",
-        "Příjmy a výdaje v souvislostech",
-        "Vývoj investic v čase"
+        "Import z exportu vaší banky: CSV, CAMT.053, MT940, OFX/QFX a QIF",
+        "Platby se řadí do kategorií podle pravidel, která si upravíte",
+        "Duplicitní platby se přeskočí, nepovedený import vrátíte",
+        "Limity a výdajové plány na dovolenou nebo dárky"
       ],
-      "alt": "Součty aktiv, závazků a volných prostředků ukázkového profilu a nejbližší termíny a připomínky"
+      "small": "Přímé napojení na banku Moony nemá: importujete soubor, který si z banky stáhnete.",
+      "alt": "Cashflow ukázkového profilu: příjmy a výdaje po měsících a výdaje podle kategorií"
     },
-    "import": {
-      "title": "Začněte výpisem z banky.",
-      "text": "Importujte výpis a uvidíte, za co utrácíte a kolik vám zbývá. Transakce můžete třídit do kategorií a nastavit pravidla pro příště.",
+    "stocks": {
+      "eyebrow": "Akcie",
+      "title": "Jak si vedou akcie",
+      "text": "Každá pozice s aktuální cenou, hodnotou a výnosem. Akcie, ETF i krypto, vlastní vklady oddělené od výnosu.",
       "bullets": [
-        "Přehled příjmů a výdajů po měsících",
-        "Duplicitní platby se při importu přeskočí",
-        "Nepovedený import můžete vrátit"
-      ],
-      "alt": "Detail bankovního účtu se zůstatkem, grafem příchozích a odchozích plateb za 12 měsíců a začátkem seznamu transakcí",
-      "formatsTitle": "Podporované formáty",
-      "formats": "CSV s detekcí sloupců, CAMT.053, MT940, OFX/QFX a QIF. Přímé propojení s bankou zatím není k dispozici."
-    },
-    "investments": {
-      "title": "Sledujte, jak se daří investicím.",
-      "text": "Rozlište vlastní vklady od výnosu. Sledujte akcie, ETF i krypto a podívejte se, jak se mění hodnota vašeho portfolia.",
-      "bullets": [
-        "Výnosy i přijaté dividendy",
-        "Přehled prodejů s výsledkem každého z nich",
         "Aktuální ceny akcií a kryptoměn",
+        "Přijaté dividendy a výsledek každého prodeje",
         "Import z XTB, Trading 212, Degiro a IBKR"
       ],
-      "alt": "Analýza akcií s časově váženým a peněžně váženým výnosem, grafem výnosu podle regionů a panelem propadu od maxima"
+      "small": "Hlubší rozbor je o klik dál: časově vážený výnos, dividendy, propad od maxima.",
+      "alt": "Seznam akcií ukázkového profilu s hodnotou a výnosem každé pozice"
     },
-    "otherInstruments": {
-      "title": "Nemovitosti, pojištění i úvěry",
-      "text": "Přidejte do svého přehledu nemovitosti, pojistné smlouvy a půjčky. Mějte po ruce jejich hodnotu, platby i důležité termíny.",
+    "projection": {
+      "eyebrow": "Projekce",
+      "title": "Co bude za dvacet let",
+      "text": "Moony vezme to, co dnes vlastníte a dlužíte, a ukáže, kam to může dojít: s výnosy, které zvolíte, a s tím, co měsíčně odložíte.",
       "bullets": [
-        "Nemovitosti: ocenění, nájem a náklady",
-        "Pojištění: platby, termíny a dokumenty",
-        "Úvěry: splátky a zbývající dluh"
+        "Rozpětí horšího a lepšího scénáře",
+        "Kolik přinesou vklady a kolik složené úročení",
+        "Kdy splatíte úvěry"
       ],
-      "alt": "Přehled úvěrů se zůstatky, úrokovými sazbami a vývojem dluhu v čase"
+      "small": "Není to předpověď, je to model.",
+      "alt": "Projekce čistého jmění ukázkového profilu na 20 let s rozpětím scénářů"
     }
+  },
+  "more": {
+    "title": "Co dalšího můžete sledovat",
+    "text": "Všechno, co patří k vašemu majetku, v jednom přehledu.",
+    "items": {
+      "realEstate": {
+        "name": "Nemovitosti",
+        "line": "Ocenění, nájem a náklady.",
+        "datum": "Byt, 62 m² · **334 000 €**"
+      },
+      "loans": {
+        "name": "Úvěry a hypotéky",
+        "line": "Splátkový kalendář, mimořádné splátky, zbývající dluh.",
+        "datum": "Hypotéka · zbývá **141 800 €** do 2044"
+      },
+      "insurance": {
+        "name": "Pojištění",
+        "line": "Platby, termíny a dokumenty ke smlouvám.",
+        "datum": "Domácnost · **214 €** ročně"
+      },
+      "crypto": {
+        "name": "Krypto",
+        "line": "Držby a jejich historie.",
+        "datum": "BTC, ETH · **11 380 €**"
+      },
+      "assets": {
+        "name": "Dluhopisy a další aktiva",
+        "line": "Kupóny a splatnosti.",
+        "datum": "Spořicí dluhopis · splatnost **2029**"
+      },
+      "deadlines": {
+        "name": "Co vás čeká",
+        "line": "Termíny, které by se snadno přehlédly, na jednom místě.",
+        "datum": "Pojištění auta: výpovědní lhůta končí **za 18 dní**"
+      }
+    },
+    "foot": "A k tomu bankovní účty, výdajové plány a sledované akcie."
   },
   "phone": {
     "title": "Moony na vašem iPhonu.",
-    "text": "Aplikace pro iPhone funguje samostatně, s vlastními šifrovanými daty. Zkontrolujte čisté jmění, importujte výpis z nabídky Sdílet a vyfoťte smlouvu, kdekoli jste.",
+    "text": "Samostatná aplikace s vlastními šifrovanými daty. Zkontrolujte čisté jmění, importujte výpis z nabídky Sdílet a vyfoťte smlouvu, kdekoli jste.",
     "bullets": [
       "Čisté jmění, cashflow a rozpočty",
       "Import výpisů z nabídky Sdílet",
@@ -111,87 +142,77 @@
     "cta": "Stáhnout z App Store",
     "note": "Zdarma. Pro iPhone s iOS 15 nebo novějším.",
     "transfer": "Už používáte Moony v počítači? Obnovte zálohu v telefonu, nebo obě zařízení udržujte ve shodě pomocí synchronizace.",
-    "android": "Android",
-    "soon": "Připravujeme",
+    "android": "Verzi pro Android připravujeme.",
     "alt": "Přehled ukázkového profilu v Moony na iPhonu"
   },
-  "tracks": {
-    "title": "Co dalšího lze sledovat?",
+  "open": {
+    "title": "Otevřené a vaše.",
+    "text": "Pro ty, kdo chtějí vědět, jak věci fungují, a mít je ve svých rukou.",
     "items": {
-      "bank": {
-        "name": "Bankovní účty",
-        "line": "Výpisy, pravidla"
+      "source": {
+        "name": "Open source",
+        "line": "Celý kód na GitHubu pod licencí AGPL-3.0."
       },
-      "cashflow": {
-        "name": "Cashflow",
-        "line": "Přehled, plán, limity"
+      "folder": {
+        "name": "Data v jedné složce",
+        "line": "Šifrovaná databáze ve vašem počítači, záloha v jednom souboru."
       },
-      "spendingPlans": {
-        "name": "Výdajové plány",
-        "line": "Dovolená, rekonstrukce, dárky"
+      "mcp": {
+        "name": "Mluví s vaším AI agentem",
+        "line": "Přes MCP s Claudem nebo jiným klientem, když ho zapnete."
       },
-      "stocks": {
-        "name": "Akcie a ETF",
-        "line": "Výnosy, dividendy, sledované akcie"
+      "server": {
+        "name": "Synchronizace přes váš server",
+        "line": "Open-source server doma, na NAS nebo pronajatém stroji."
       },
-      "crypto": {
-        "name": "Krypto",
-        "line": "Držby, historie"
+      "imports": {
+        "name": "Import výpisů",
+        "line": "Exporty z banky: CSV, CAMT.053, MT940, OFX/QFX, QIF. Od brokerů: XTB, Trading 212, Degiro, IBKR."
       },
-      "realEstate": {
-        "name": "Nemovitosti",
-        "line": "Hodnoty, nájem, náklady"
+      "export": {
+        "name": "Export",
+        "line": "Data si kdykoli vyexportujete do souboru."
       },
-      "assets": {
-        "name": "Dluhopisy a další aktiva",
-        "line": "Kupóny, splatnosti"
+      "languages": {
+        "name": "10 jazyků",
+        "line": "Světlý i tmavý režim."
       },
-      "loans": {
-        "name": "Úvěry",
-        "line": "Splátkový kalendář, mimořádné splátky"
-      },
-      "insurance": {
-        "name": "Pojištění",
-        "line": "Kalendář plateb"
+      "currencies": {
+        "name": "45 měn",
+        "line": "Součty a grafy v hlavní měně, kterou si zvolíte."
       }
     },
-    "foot": "10 jazyků · 45 podporovaných měn · Světlý i tmavý režim"
+    "code": "Kód na GitHubu →",
+    "feedback": "Napsat zpětnou vazbu →"
   },
   "trust": {
     "title": "Vaše finance zůstávají vaše.",
     "cards": {
       "requests": {
         "title": "Bez sledování",
-        "text": "Žádná analytika ani statistiky používání. Online se načítají ceny, kurzy, loga firem a aktualizace a synchronizace, pokud ji nastavíte, komunikuje s vaším vlastním synchronizačním serverem. Cenové služby a služby s logy vidí sledované symboly, ne vaše zůstatky."
+        "text": "Žádná analytika ani statistiky používání."
       },
       "disk": {
         "title": "Šifrovaná data",
-        "text": "Záznamy i přílohy jsou na vašem zařízení šifrované. Exportované soubory a uložené kopie jsou nešifrované, proto je ukládejte na bezpečné místo."
+        "text": "Záznamy i přílohy jsou na vašem zařízení šifrované."
       },
       "keys": {
         "title": "Zálohy pod kontrolou",
-        "text": "Data si můžete zálohovat do souboru nebo exportovat. Obnovovací klíč si uložte při prvním spuštění, pomůže při ztrátě hesla."
+        "text": "Zálohu uložíte do souboru, obnovovací klíč pomůže při ztrátě hesla."
       }
     },
-    "link": "Podrobnosti o soukromí →"
-  },
-  "sync": {
-    "title": "Mějte svá zařízení ve shodě.",
-    "badge": "Experimentální",
-    "text": "Synchronizace udržuje stejná data v počítačích i v iPhonu. Je volitelná a zůstává vypnutá, dokud ji nenastavíte. Data se šifrují na vašem zařízení dřív, než odejdou, a server, který je předává dál, nemá klíč, jímž by je přečetl.",
-    "own": {
-      "title": "Váš vlastní server",
-      "text": "Synchronizace běží přes malý server, který provozujete vy nebo někdo, komu důvěřujete: doma, na NAS nebo na pronajatém stroji. Je open source.",
-      "link": "Synchronizační server Moony na GitHubu →"
+    "link": "Podrobnosti o soukromí →",
+    "sync": {
+      "title": "Synchronizace mezi zařízeními",
+      "badge": "Experimentální",
+      "text": "Šifrovaná synchronizace počítačů a iPhonu přes server, který provozujete vy nebo někdo, komu důvěřujete. Hostovaný Moony Cloud připravujeme.",
+      "link": "Jak synchronizace funguje →"
     },
-    "cloud": {
-      "title": "Moony Cloud",
-      "badge": "Připravujeme",
-      "text": "Hostovaný server provozovaný projektem pro ty, kdo nechtějí provozovat vlastní."
-    },
-    "note": "Synchronizace je nová a experimentální. Zálohujte dál: synchronizace přenáší každou změnu, včetně smazání, i do ostatních zařízení.",
-    "seen": "Server ukládá jen šifrovaná data. Ten, kdo ho provozuje, vidí, kdy a kolik synchronizujete, ne však co.",
-    "link": "Jak ji nastavit →"
+    "assistant": {
+      "title": "AI asistent přes MCP",
+      "text": "Propojte Moony s Claudem nebo jiným AI agentem a proberte s ním své finance. Klient data zpracovává, obvykle v cloudu svého poskytovatele.",
+      "link": "AI propojení →"
+    }
   },
   "assistant": {
     "title": "Připojte AI asistenta ke svým financím",
@@ -234,8 +255,7 @@
       "archsArm": "x86_64 a ARM64"
     },
     "all": "Vybrat jiný systém →",
-    "intro": "Zdarma pro macOS, Windows, Linux a iPhone. Bez registrace a zkušební doby.",
-    "notice": "Windows může při prvním spuštění zobrazit bezpečnostní upozornění, protože instalátor zatím není podepsaný. Před stažením si přečtěte postup instalace."
+    "intro": "Zdarma pro macOS, Windows, Linux a iPhone. Bez registrace a zkušební doby."
   },
   "downloadPage": {
     "metaTitle": "Stáhnout Moony {version} pro macOS, Windows a Linux",
@@ -418,33 +438,6 @@
         "text": "Postupně přidejte to, co chcete sledovat."
       }
     ]
-  },
-  "about": {
-    "title": "Nezávislý open source projekt",
-    "text": "Chybí vám nějaká funkce nebo jste narazili na problém? Napište do diskuzí na GitHubu a pomozte Moony vylepšit.",
-    "link": "Napsat zpětnou vazbu →"
-  },
-  "assistantPreview": {
-    "title": "Proberte své finance s AI agentem",
-    "text": "Propojte Moony přes MCP se svým AI agentem. Získá kontext pro analýzy a doporučení podle vaší situace.",
-    "examplesTitle": "Můžete se třeba zeptat",
-    "examples": [
-      "Jakou část mého portfolia tvoří tři největší investice?",
-      "Odhadni cenu mého bytu podle údajů v Moony a aktuálních nabídek."
-    ],
-    "marketNote": "Pro odhad ceny nemovitosti potřebuje agent také aktuální tržní podklady.",
-    "privacyNote": "Propojení je ve výchozím stavu vypnuté. Zapnutím zpřístupníte data vybranému AI klientovi, který je může zpracovávat v cloudu svého poskytovatele.",
-    "link": "Jak propojení nastavit →",
-    "diagram": {
-      "caption": "Finance uložené v Moony zpřístupníte přes MCP svému AI agentovi. Ten je může využít pro osobní analýzy a doporučení.",
-      "dataTitle": "Vaše finance v Moony",
-      "dataText": "Účty, investice, nemovitosti i závazky.",
-      "agentTitle": "Váš AI agent",
-      "agentText": "Claude nebo jiný klient s podporou MCP.",
-      "resultTitle": "Analýzy a doporučení",
-      "resultText": "Podle vašich dat a vaší situace.",
-      "analysis": "Analýza"
-    }
   },
   "help": {
     "metaTitle": "Nápověda · Moony",

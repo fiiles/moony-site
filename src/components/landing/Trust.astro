@@ -27,6 +27,17 @@ const cards = [
       ))}
     </div>
     <p class="trust__link"><LanguageLink locale={locale} href={href('en', 'privacy/')} hreflang="en">{t(locale, 'trust.link')}</LanguageLink></p>
-
+    <div class="side-cards">
+      <div class="side-card" id="sync">
+        <h3>{t(locale, 'trust.sync.title')} <span class="badge">{t(locale, 'trust.sync.badge')}</span></h3>
+        <p>{t(locale, 'trust.sync.text')}</p>
+        <a class="link" href={href(locale, 'help/#sync')}>{t(locale, 'trust.sync.link')}</a>
+      </div>
+      <div class="side-card" id="assistant">
+        <h3>{t(locale, 'trust.assistant.title')} <span class="badge">{t(locale, 'assistant.badge')}</span></h3>
+        <p>{t(locale, 'trust.assistant.text')}</p>
+        <a class="link" href={href(locale, 'ai-integration/')}>{t(locale, 'trust.assistant.link')}</a>
+      </div>
+    </div>
   </div>
 </section>

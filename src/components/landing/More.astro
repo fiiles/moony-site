@@ -1,0 +1,35 @@
+---
+import { rich } from '../../lib/rich';
+import { t, type Locale } from '../../i18n';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const items = [
+  { id: 'realEstate', icon: 'i-home' },
+  { id: 'loans', icon: 'i-card' },
+  { id: 'insurance', icon: 'i-shield' },
+  { id: 'crypto', icon: 'i-coin' },
+  { id: 'assets', icon: 'i-doc' },
+  { id: 'deadlines', icon: 'i-calendar' },
+];
+---
+<section class="block" id="more">
+  <div class="wrap">
+    <div class="block-head">
+      <h2 class="title">{t(locale, 'more.title')}</h2>
+      <p>{t(locale, 'more.text')}</p>
+    </div>
+    <ul class="more-grid">
+      {items.map((i) => (
+        <li class="more">
+          <span class="logo logo--soft" aria-hidden="true"><svg class="ic"><use href={`#${i.icon}`}/></svg></span>
+          <h3>{t(locale, `more.items.${i.id}.name`)}</h3>
+          <p>{t(locale, `more.items.${i.id}.line`)}</p>
+          <div class="more__datum" set:html={rich(t(locale, `more.items.${i.id}.datum`))} />
+        </li>
+      ))}
+    </ul>
+    <p class="more-foot">{t(locale, 'more.foot')}</p>
+  </div>
+</section>

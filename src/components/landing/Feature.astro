@@ -3,7 +3,7 @@ import Shot from './Shot.astro';
 import { t, tList, type Locale } from '../../i18n';
 interface Props {
   locale: Locale;
-  /** Dictionary prefix: title, text, bullets and alt. */
+  /** Dictionary prefix: eyebrow, title, text, bullets, small and alt. */
   k: string;
   id: string;
   shot: string;
@@ -15,15 +15,17 @@ const p = (key: string) => t(locale, `${k}.${key}`);
 <section class:list={['feature', { 'feature--flip': flip }]} id={id}>
   <div class="wrap feature__grid">
     <div class="feature__copy">
+      <div class="eyebrow">{p('eyebrow')}</div>
       <h2 class="title">{p('title')}</h2>
       <div class="feature__body">
         <p>{p('text')}</p>
         <ul class="ticks">
           {tList(locale, `${k}.bullets`).map(b => <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>{b}</li>)}
         </ul>
+        <p class="feature__small">{p('small')}</p>
         <slot />
       </div>
     </div>
-    <figure class="shot feature__media"><Shot locale={locale} name={shot} alt={p('alt')} /></figure>
+    <slot name="media"><figure class="shot feature__media"><Shot locale={locale} name={shot} alt={p('alt')} /></figure></slot>
   </div>
 </section>
