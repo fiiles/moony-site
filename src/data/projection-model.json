@@ -1,0 +1,12 @@
+{
+  "source": "Sample profile (Alex Meyer, EUR), Projection screen, 20 years, no monthly deposits: today's and the 20-year net worth.",
+  "asOf": "2026-12-06",
+  "currency": "EUR",
+  "netWorth": 319909,
+  "netWorth20": 975336,
+  "years": 20,
+  "band": 0.02,
+  "deposit": 300,
+  "depositMax": 2000,
+  "depositStep": 50
+}

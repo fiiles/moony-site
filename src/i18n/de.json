@@ -633,5 +633,21 @@
       "title": "Noch nicht weitergekommen?",
       "text": "Fragen Sie in den [GitHub Discussions (EN)](discussions) oder [eröffnen Sie bei einem Fehler ein Issue (EN)](issues). Fügen Sie dort niemals Kontostände oder Kontoauszüge ein. Sicherheitsprobleme gehen über die [Sicherheitsrichtlinie (EN)](security), nicht über ein öffentliches Issue."
     }
+  },
+  "projectionModel": {
+    "figureLabel": "Projektionsmodell des Beispielprofils mit Schieberegler für die monatliche Einzahlung",
+    "badge": "Beispieldaten",
+    "label": "Nettovermögen in 20 Jahren",
+    "delta": "{gain} gegenüber heute · Szenarien {low} bis {high}",
+    "axisToday": "Heute",
+    "legendExpected": "Erwarteter Verlauf",
+    "legendBand": "Szenariospanne ± 2 Prozentpunkte",
+    "legendBase": "Heutiges Nettovermögen + Einzahlungen ohne Wachstum",
+    "deposit": "Monatliche Einzahlung",
+    "depositNote": "Zinseszins mit monatlichen Einzahlungen. In der App legen Sie Einzahlung und Rendite für jede Anlageklasse fest.",
+    "contrib": "Einzahlungen über 20 Jahre",
+    "contribNote": "{amount} im Monat",
+    "growth": "Wachstum aus Renditen",
+    "growthNote": "Zinseszins"
   }
 }

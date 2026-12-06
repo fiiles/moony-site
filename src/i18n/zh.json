@@ -633,5 +633,21 @@
       "title": "还是没解决？",
       "text": "请到 [GitHub Discussions (EN)](discussions) 提问，如果是错误，请[提交一个 issue (EN)](issues)。千万不要在那里粘贴余额或账单。安全问题请通过[安全政策(EN)](security)报告，而不是公开的 issue。"
     }
+  },
+  "projectionModel": {
+    "figureLabel": "示例档案的预测模型，带每月存入金额滑块",
+    "badge": "示例数据",
+    "label": "20 年后的净资产",
+    "delta": "较今天 {gain} · 情景范围 {low} 至 {high}",
+    "axisToday": "今天",
+    "legendExpected": "预期走势",
+    "legendBand": "情景范围 ± 2 个百分点",
+    "legendBase": "当前净资产 + 不含增值的存入金额",
+    "deposit": "每月存入",
+    "depositNote": "按月存入的复利增长。在应用中，您可以为每个资产类别设置存入金额和收益率。",
+    "contrib": "20 年累计存入",
+    "contribNote": "每月 {amount}",
+    "growth": "收益带来的增长",
+    "growthNote": "复利"
   }
 }

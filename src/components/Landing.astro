@@ -8,8 +8,9 @@ import Trust from './landing/Trust.astro';
 import DownloadTeaser from './landing/DownloadTeaser.astro';
 import GettingStarted from './landing/GettingStarted.astro';
 import Faq from './landing/Faq.astro';
+import ProjectionModel from './landing/ProjectionModel.astro';
 import LandingIcons from './landing/LandingIcons.astro';
-import type { Locale } from '../i18n';
+import { asset, type Locale } from '../i18n';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 ---
@@ -17,7 +18,7 @@ const { locale } = Astro.props;
 <Hero locale={locale} />
 <Feature locale={locale} k="features.money" id="money" shot="cashflow" />
 <Feature locale={locale} k="features.stocks" id="stocks" shot="stocks" flip />
-<Feature locale={locale} k="features.projection" id="projection" shot="projection" />
+<Feature locale={locale} k="features.projection" id="projection" shot="projection"><ProjectionModel slot="media" locale={locale} /></Feature>
 <More locale={locale} />
 <Phone locale={locale} />
 <Open locale={locale} />
@@ -25,3 +26,4 @@ const { locale } = Astro.props;
 <DownloadTeaser locale={locale} />
 <GettingStarted locale={locale} />
 <Faq locale={locale} />
+<script is:inline src={asset('js/projection.js')} defer></script>

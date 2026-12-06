@@ -633,5 +633,21 @@
       "title": "Nenašli jste odpověď?",
       "text": "Zeptejte se v [diskuzích na GitHubu (EN)](discussions) nebo u chyby [otevřete issue (EN)](issues). Nikdy tam nevkládejte zůstatky ani výpisy. Bezpečnostní problémy hlaste podle [zásad zabezpečení (EN)](security), ne veřejným issue."
     }
+  },
+  "projectionModel": {
+    "figureLabel": "Model projekce ukázkového profilu s posuvníkem měsíčního vkladu",
+    "badge": "Ukázková data",
+    "label": "Čisté jmění za 20 let",
+    "delta": "{gain} oproti dnešku · scénáře {low} až {high}",
+    "axisToday": "Dnes",
+    "legendExpected": "Očekávaný vývoj",
+    "legendBand": "Rozpětí scénářů ± 2 p. b.",
+    "legendBase": "Dnešní jmění + vklady bez růstu",
+    "deposit": "Měsíční vklad",
+    "depositNote": "Složené úročení s měsíčními vklady. V aplikaci nastavíte vklad a výnos u každé třídy majetku.",
+    "contrib": "Vklady za 20 let",
+    "contribNote": "{amount} měsíčně",
+    "growth": "Růst z výnosů",
+    "growthNote": "složené úročení"
   }
 }

@@ -633,5 +633,21 @@
       "title": "Still stuck?",
       "text": "Ask in [GitHub Discussions](discussions) or, for a bug, [open an issue](issues). Never paste balances or statements there. Security problems go through the [security policy](security), not a public issue."
     }
+  },
+  "projectionModel": {
+    "figureLabel": "A projection model of the sample profile with a monthly deposit slider",
+    "badge": "Sample data",
+    "label": "Net worth in 20 years",
+    "delta": "{gain} compared with today · scenarios {low} to {high}",
+    "axisToday": "Today",
+    "legendExpected": "Expected path",
+    "legendBand": "Scenario range ± 2 percentage points",
+    "legendBase": "Today’s net worth + deposits without growth",
+    "deposit": "Monthly deposit",
+    "depositNote": "Compound growth with monthly deposits. In the app you set the deposit and the return for each asset class.",
+    "contrib": "Deposits over 20 years",
+    "contribNote": "{amount} a month",
+    "growth": "Growth from returns",
+    "growthNote": "compound growth"
   }
 }

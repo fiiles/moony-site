@@ -633,5 +633,21 @@
       "title": "Står du fortsatt fast?",
       "text": "Spør i [GitHub Discussions (EN)](discussions) eller, for en feil, [opprett en sak (EN)](issues). Lim aldri inn saldoer eller kontoutskrifter der. Sikkerhetsproblemer går gjennom [sikkerhetspolicyen (EN)](security), ikke en offentlig sak."
     }
+  },
+  "projectionModel": {
+    "figureLabel": "Projeksjonsmodell for eksempelprofilen med glidebryter for månedlig innskudd",
+    "badge": "Eksempeldata",
+    "label": "Nettoformue om 20 år",
+    "delta": "{gain} sammenlignet med i dag · scenarier {low} til {high}",
+    "axisToday": "I dag",
+    "legendExpected": "Forventet utvikling",
+    "legendBand": "Spenn mellom scenarier ± 2 prosentpoeng",
+    "legendBase": "Dagens nettoformue + innskudd uten vekst",
+    "deposit": "Månedlig innskudd",
+    "depositNote": "Rentes rente med månedlige innskudd. I appen setter du innskudd og avkastning for hver aktivaklasse.",
+    "contrib": "Innskudd over 20 år",
+    "contribNote": "{amount} i måneden",
+    "growth": "Vekst fra avkastning",
+    "growthNote": "rentes rente"
   }
 }

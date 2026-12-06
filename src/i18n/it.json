@@ -633,5 +633,21 @@
       "title": "Ti serve ancora aiuto?",
       "text": "Chiedi nelle [Discussioni di GitHub (EN)](discussions) oppure, per un bug, [apri una issue (EN)](issues). Non incollare mai lì saldi o estratti conto. I problemi di sicurezza vanno segnalati tramite la [politica di sicurezza (EN)](security), non in una issue pubblica."
     }
+  },
+  "projectionModel": {
+    "figureLabel": "Modello di proiezione del profilo di esempio con cursore per il versamento mensile",
+    "badge": "Dati di esempio",
+    "label": "Patrimonio netto tra 20 anni",
+    "delta": "{gain} rispetto a oggi · scenari da {low} a {high}",
+    "axisToday": "Oggi",
+    "legendExpected": "Andamento atteso",
+    "legendBand": "Intervallo degli scenari ± 2 punti percentuali",
+    "legendBase": "Patrimonio netto di oggi + versamenti senza crescita",
+    "deposit": "Versamento mensile",
+    "depositNote": "Interesse composto con versamenti mensili. Nell’app impostate versamento e rendimento per ogni classe di attività.",
+    "contrib": "Versamenti in 20 anni",
+    "contribNote": "{amount} al mese",
+    "growth": "Crescita dai rendimenti",
+    "growthNote": "interesse composto"
   }
 }

@@ -633,5 +633,21 @@
       "title": "まだ解決しませんか？",
       "text": "[GitHub Discussions (EN)](discussions)で質問するか、不具合の場合は [Issue を作成(EN)](issues)してください。残高や明細をそこに貼り付けないでください。セキュリティ上の問題は、公開の Issue ではなく[セキュリティポリシー(EN)](security)に従ってください。"
     }
+  },
+  "projectionModel": {
+    "figureLabel": "月々の積立額スライダー付き、サンプルプロファイルの将来予測モデル",
+    "badge": "サンプルデータ",
+    "label": "20年後の純資産",
+    "delta": "今日との差 {gain} · シナリオ {low} ～ {high}",
+    "axisToday": "今日",
+    "legendExpected": "想定される推移",
+    "legendBand": "シナリオの幅 ±2 ポイント",
+    "legendBase": "現在の純資産 + 増えない積立額",
+    "deposit": "毎月の積立",
+    "depositNote": "毎月の積立を伴う複利計算です。アプリでは資産クラスごとに積立額と利回りを設定できます。",
+    "contrib": "20年間の積立額",
+    "contribNote": "毎月 {amount}",
+    "growth": "運用益による増加",
+    "growthNote": "複利"
   }
 }

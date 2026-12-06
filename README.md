@@ -49,6 +49,7 @@ The plain build refuses to pass while any page carries the App Store placeholder
 - `js/lang.js` - the language script, on every page (see below).
 - `js/os.js` - on every page: it labels the home page download links for the visitor’s operating system, links to the matching installer section and highlights that system on the download page. All systems stay available, and phones keep the generic choices.
 - `js/motion.js` - the landing page only: holds the hero recording on its poster while the visitor's system asks for reduced motion; a classic blocking script in the head so it is in place before the video can start.
+- `js/projection.js` - the landing page's projection model: one slider for the monthly deposit; its numbers come from `src/data/projection-model.json`, read off the sample profile's Projection screen; without script the Projection screenshot stays.
   Each script is a file of its own because the CSP allows no inline script, and none may use a network API (check-dist scans them).
 - `video/` - the hero recording, one `hero-loop-<code>.mp4` (about 20 s, silent, 1284 × 1050, about 1.5 MB) and one `hero-loop-<code>-poster.jpg` per language; a language without its pair shows the English one. Made with `docs/specs/2026-12-06-hero-loop/record.mjs` and `encode.py` in the app repository; re-record after a release that changes the Overview, Stocks or Projection screens.
 - `screenshots/` - the landing pictures: `cashflow`, `stocks` and `projection` per language, plus the English `phone-overview`. English is `<name>.png`, another language `<name>-<code>.png`; a language without its own file shows the English one. Each picture has a 720 px copy (`<name>-720.png`) that phones download through `srcset`, and WebP twins of both. After replacing a picture, run `npm run shots:optimize` (it writes the 720 px copies and the WebP twins; requires cwebp, and sips or ImageMagick; not needed for a normal build). The pictures come from the sample profile through `record.mjs --shots` and `scripts/import-shots.mjs` (Task 9 adds that script); until then the current Stocks and Projection pictures are interim stills from the recordings in `public/video/`, and Cashflow is the earlier English and Czech shot with the sidebar cut off.
@@ -174,6 +175,8 @@ npm run content:sync && npm run tokens:sync
 npm test && npm run build
 git add -A && git commit -m "chore: sync v0.x.y" && git push
 ```
+
+Also refresh `src/data/projection-model.json` when the sample profile's numbers change (today's net worth and the 20-year net worth on its Projection screen).
 
 `content:sync` refreshes the snapshots of the app's Privacy, Security and Changelog and the latest release (version, date, download links and sizes); `tokens:sync` copies the design tokens. Running the build first matters: its checks fail on a broken link or anchor in the new text, and a failed build on Cloudflare leaves the previous version online. Cloudflare rebuilds on the push. If the app's screenshots changed, replace the files in `public/screenshots/` first (1440 px wide, same names) and recreate the 720 px copies and WebP variants (see "What lives in `public/`").
 

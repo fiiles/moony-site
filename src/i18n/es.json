@@ -633,5 +633,21 @@
       "title": "¿Sigues sin solución?",
       "text": "Pregunta en [GitHub Discussions (EN)](discussions) o, si se trata de un error, [abre una incidencia (EN)](issues). No pegues nunca saldos ni extractos ahí. Los problemas de seguridad se comunican a través de la [política de seguridad (EN)](security), no en una incidencia pública."
     }
+  },
+  "projectionModel": {
+    "figureLabel": "Modelo de proyección del perfil de ejemplo con un control deslizante para el depósito mensual",
+    "badge": "Datos de ejemplo",
+    "label": "Patrimonio neto en 20 años",
+    "delta": "{gain} frente a hoy · escenarios de {low} a {high}",
+    "axisToday": "Hoy",
+    "legendExpected": "Evolución esperada",
+    "legendBand": "Rango de escenarios ± 2 puntos porcentuales",
+    "legendBase": "Patrimonio neto de hoy + depósitos sin crecimiento",
+    "deposit": "Depósito mensual",
+    "depositNote": "Interés compuesto con depósitos mensuales. En la aplicación se fijan el depósito y la rentabilidad de cada clase de activo.",
+    "contrib": "Depósitos durante 20 años",
+    "contribNote": "{amount} al mes",
+    "growth": "Crecimiento por rendimientos",
+    "growthNote": "interés compuesto"
   }
 }

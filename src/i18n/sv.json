@@ -633,5 +633,21 @@
       "title": "Kör du fast?",
       "text": "Fråga i [GitHub Discussions (EN)](discussions) eller, om det gäller ett fel, [öppna ett ärende (EN)](issues). Klistra aldrig in saldon eller kontoutdrag där. Säkerhetsproblem går via [säkerhetspolicyn (EN)](security), inte via ett offentligt ärende."
     }
+  },
+  "projectionModel": {
+    "figureLabel": "Projektionsmodell för exempelprofilen med reglage för månadsinsättning",
+    "badge": "Exempeldata",
+    "label": "Nettoförmögenhet om 20 år",
+    "delta": "{gain} jämfört med i dag · scenarier {low} till {high}",
+    "axisToday": "I dag",
+    "legendExpected": "Förväntad utveckling",
+    "legendBand": "Spann mellan scenarier ± 2 procentenheter",
+    "legendBase": "Dagens nettoförmögenhet + insättningar utan tillväxt",
+    "deposit": "Månadsinsättning",
+    "depositNote": "Ränta på ränta med månatliga insättningar. I appen anger du insättning och avkastning för varje tillgångsslag.",
+    "contrib": "Insättningar över 20 år",
+    "contribNote": "{amount} i månaden",
+    "growth": "Tillväxt från avkastning",
+    "growthNote": "ränta på ränta"
   }
 }

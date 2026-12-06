@@ -633,5 +633,21 @@
       "title": "Wciąż masz problem?",
       "text": "Zapytaj w [GitHub Discussions (EN)](discussions) lub, w przypadku błędu, [utwórz zgłoszenie (EN)](issues). Nigdy nie wklejaj tam sald ani wyciągów. Problemy z bezpieczeństwem zgłaszaj zgodnie z [polityką bezpieczeństwa (EN)](security), nie w publicznym zgłoszeniu."
     }
+  },
+  "projectionModel": {
+    "figureLabel": "Model projekcji profilu przykładowego z suwakiem miesięcznej wpłaty",
+    "badge": "Dane przykładowe",
+    "label": "Wartość netto majątku za 20 lat",
+    "delta": "{gain} w porównaniu z dzisiaj · scenariusze od {low} do {high}",
+    "axisToday": "Dziś",
+    "legendExpected": "Oczekiwany przebieg",
+    "legendBand": "Rozpiętość scenariuszy ± 2 p. p.",
+    "legendBase": "Dzisiejsza wartość netto + wpłaty bez wzrostu",
+    "deposit": "Miesięczna wpłata",
+    "depositNote": "Procent składany z miesięcznymi wpłatami. W aplikacji ustawiasz wpłatę i stopę zwrotu dla każdej klasy aktywów.",
+    "contrib": "Wpłaty przez 20 lat",
+    "contribNote": "{amount} miesięcznie",
+    "growth": "Wzrost z zysków",
+    "growthNote": "procent składany"
   }
 }
