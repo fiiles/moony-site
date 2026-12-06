@@ -2,10 +2,10 @@
 import release from '../../data/release.json';
 import { href, t, tf, type Locale } from '../../i18n';
 import { appStoreUrl } from '../../config';
-import Shot from './Shot.astro';
+import { heroVideo } from '../../lib/media';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
-const facts = ['noAccount', 'local', 'offline'];
+const video = heroVideo(locale);
 ---
 <section class="hero-section">
   <div class="wrap hero-grid">
@@ -15,16 +15,16 @@ const facts = ['noAccount', 'local', 'offline'];
       <p class="lead">{t(locale, 'hero.lead')}</p>
       <div class="cta">
         <a class="btn btn--primary btn--lg" href={href(locale, 'download/')} id="dl-primary" data-platform-link data-mac={t(locale, 'hero.ctaMac')} data-win={t(locale, 'hero.ctaWin')} data-linux={t(locale, 'hero.ctaLinux')} data-ios={t(locale, 'hero.ctaIos')} data-ios-href={appStoreUrl}><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>{t(locale, 'hero.ctaDefault')}</span></a>
-        <a class="hero-preview link" href="#overview">{t(locale, 'hero.ctaPreview')} <span aria-hidden="true">↓</span></a>
         <a class="hero-preview link" href="#iphone">{t(locale, 'hero.ctaPhone')}</a>
       </div>
+      <p class="sample-note"><span class="badge badge--outline">{t(locale, 'hero.sampleBadge')}</span><span><b>{t(locale, 'hero.sampleStrong')}</b> {t(locale, 'hero.sampleRest')}</span></p>
       <p class="cta-note">{t(locale, 'hero.noteStrong')} · {tf(locale, 'hero.noteRest', { version: release.version })}</p>
-      <ul class="facts">
-        {facts.map(f => <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>{t(locale, `hero.facts.${f}`)}</li>)}
-      </ul>
     </div>
     <figure class="hero-visual">
-      <div class="frame"><Shot locale={locale} name="dashboard" alt={t(locale, 'hero.alt')} eager layout="hero" /></div>
+      <div class="frame hero-video">
+        <video src={video.src} poster={video.poster} width={video.width} height={video.height} autoplay muted loop playsinline preload="metadata" data-motion aria-label={t(locale, 'hero.alt')}></video>
+        <img src={video.poster} width={video.width} height={video.height} alt={t(locale, 'hero.alt')} loading="lazy" decoding="async" />
+      </div>
       <figcaption class="frame-caption">{t(locale, 'hero.caption')}</figcaption>
     </figure>
   </div>

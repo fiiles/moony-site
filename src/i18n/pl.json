@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Moony",
-    "tagline": "Twoje finanse w jednym miejscu.",
+    "tagline": "Cały twój majątek netto. Tylko na twoich urządzeniach.",
     "description": "Moony to darmowa aplikacja do śledzenia kont, inwestycji i kredytów. Twoje dane finansowe zostają na twoich urządzeniach. Dla macOS, Windows, Linuksa i iPhone’a."
   },
   "nav": {
@@ -40,7 +40,7 @@
   },
   "hero": {
     "eyebrow": "Finanse osobiste na komputer i iPhone’a",
-    "lead": "Miej pod kontrolą swoje konta, inwestycje i kredyty. Moony trzyma twoje dane finansowe na twoich urządzeniach.",
+    "lead": "Moony przechowuje twoje dane finansowe zaszyfrowane i tylko u ciebie. Bez rejestracji i bez śledzenia.",
     "ctaDefault": "Pobierz",
     "ctaMac": "Pobierz dla macOS",
     "ctaWin": "Pobierz dla Windows",
@@ -49,14 +49,11 @@
     "noteStrong": "Darmowe i open source",
     "noteRest": "Wersja {version}",
     "caption": "Prawdziwa aplikacja z przykładowymi danymi",
-    "alt": "Przegląd z majątkiem netto, jego historią i sumami przykładowego profilu",
-    "facts": {
-      "noAccount": "Bez rejestracji",
-      "local": "Dane zostają u ciebie",
-      "offline": "Działa offline"
-    },
-    "ctaPreview": "Zajrzyj do środka",
-    "ctaPhone": "Także na iPhone’a"
+    "alt": "Nagranie z aplikacji: Przegląd, Akcje i Prognoza w przykładowym profilu",
+    "ctaPhone": "Także na iPhone’a",
+    "sampleBadge": "Przykład",
+    "sampleStrong": "Otwiera się z przykładowym profilem.",
+    "sampleRest": "Bez rejestracji i bez hasła, z czteroletnią historią. Własny profil założysz, kiedy zechcesz."
   },
   "features": {
     "overview": {

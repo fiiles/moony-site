@@ -138,12 +138,17 @@ p { margin: 0; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .cta-note { margin-top: 14px; color: var(--ink-4); font-size: 12px; font-weight: 500; }
 .cta-note b { color: var(--ink-3); font-weight: 600; }
-.facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 22px 0 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 12px; }
-.facts li { display: inline-flex; align-items: center; gap: 6px; }
-.facts .ic { width: 13px; height: 13px; color: var(--ink-3); }
+/* The sample profile is said under the download button (spec I4); the dashed badge is the app's "sample" mark. */
+.sample-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; max-width: 390px; color: var(--ink-2); font-size: 13.5px; line-height: 1.45; }
+.sample-note .badge { flex: none; }
+.sample-note b { color: var(--ink); font-weight: 650; }
 .hero-visual { margin: 0; min-width: 0; }
 .hero-preview { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; }
 .hero-visual .frame-caption { font-size: 12px; }
+/* The recording; under reduced motion its poster is shown instead (js/motion.js also keeps the video from starting). */
+.hero-video video, .hero-video img { display: block; width: 100%; height: auto; background: var(--paper); }
+.hero-video img { display: none; }
+@media (prefers-reduced-motion: reduce) { .hero-video video { display: none; } .hero-video img { display: block; } }
 
 
 
@@ -333,6 +338,7 @@ section.overview { padding: 38px 0 32px; }
   .hero-grid { gap: 28px; }
   .hero-copy h1 { letter-spacing: -0.05em; }
 }
+@media (max-width: 560px) { .hero-copy h1 { font-size: 34px; } }
 @media (max-width: 520px) {
   .lang-menu__name { display: none; }
   .lang-menu__code { display: inline; }
@@ -385,6 +391,7 @@ section.overview { padding: 38px 0 32px; }
   .hero-grid { grid-template-columns: 1fr; gap: 36px; }
   .hero-copy h1 { font-size: 48px; }
   .hero-visual { max-width: 780px; }
+  .sample-note { max-width: 560px; }
   .feature__grid, .feature--flip .feature__grid { grid-template-columns: 1fr; gap: 28px; }
   .feature--flip .feature__copy { order: 0; }
 

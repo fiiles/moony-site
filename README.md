@@ -50,6 +50,8 @@ The plain build refuses to pass while any page carries the App Store placeholder
 - `js/os.js` - on every page: it labels the home page download links for the visitor’s operating system, links to the matching installer section and highlights that system on the download page. All systems stay available, and phones keep the generic choices.
 - `js/motion.js` - the landing page only: holds the hero recording on its poster while the visitor's system asks for reduced motion; a classic blocking script in the head so it is in place before the video can start.
 
+- `video/` - the hero recording, one `hero-loop-<code>.mp4` (about 20 s, silent, 1284 × 1050, about 1.5 MB) and one `hero-loop-<code>-poster.jpg` per language; a language without its pair shows the English one. Made with `docs/specs/2026-12-06-hero-loop/record.mjs` and `encode.py` in the app repository; re-record after a release that changes the Overview, Stocks or Projection screens.
+
   Each script is a file of its own because the CSP allows no inline script, and none may use a network API (check-dist scans them).
 - `screenshots/` - the app pictures, 1440 px wide (`<name>.png` and `<name>-cs.png`), each with a 720 px copy (`<name>-720.png`, `<name>-cs-720.png`) that phones download through `srcset`. To refresh them, replace the 1440 px files under the same names, then recreate the copies, regenerate WebP variants and build:
 
@@ -167,9 +169,10 @@ curl -s https://moonyfinance.com/ | diff - dist/index.html && echo "identical: n
 curl -sI https://moonyfinance.com/ | grep -iE 'content-security-policy|strict-transport|x-frame|x-content-type|referrer-policy|permissions-policy'
 curl -sI https://www.moonyfinance.com/download/ | grep -iE '^HTTP|^location'
 curl -s https://moonyfinance.com/robots.txt | diff - dist/robots.txt && echo "identical: robots.txt untouched"
+curl -sI -H 'Range: bytes=0-1' https://moonyfinance.com/video/hero-loop-en.mp4 | grep -iE '^HTTP|content-range'
 ```
 
-The first command must print `identical` (any difference means something between the repository and the visitor changed the HTML; look at the diff). The second must list the six headers from `public/_headers`. The third must show a `301` to `https://moonyfinance.com/download/` (it only does once the Redirect Rule from section 3 is deployed). The fourth must print `identical` as well; `dist/robots.txt` names `https://moonyfinance.com/sitemap-index.xml`, and a difference usually means Bot Preference Sync (section 4) is still on. In a browser, open the developer tools on the home page: the Network tab lists only `moonyfinance.com` and the Console shows no errors. The `Strict-Transport-Security` header carries `includeSubDomains; preload`, so every future subdomain of `moonyfinance.com` must also answer over HTTPS; only submit the domain to https://hstspreload.org when you are sure of that.
+The first command must print `identical` (any difference means something between the repository and the visitor changed the HTML; look at the diff). The second must list the six headers from `public/_headers`. The third must show a `301` to `https://moonyfinance.com/download/` (it only does once the Redirect Rule from section 3 is deployed). The fourth must print `identical` as well; `dist/robots.txt` names `https://moonyfinance.com/sitemap-index.xml`, and a difference usually means Bot Preference Sync (section 4) is still on. The fifth must answer `206` and a `content-range`: Safari plays a video only from a server that answers byte ranges. In a browser, open the developer tools on the home page: the Network tab lists only `moonyfinance.com` and the Console shows no errors. The `Strict-Transport-Security` header carries `includeSubDomains; preload`, so every future subdomain of `moonyfinance.com` must also answer over HTTPS; only submit the domain to https://hstspreload.org when you are sure of that.
 
 ### 6. After each app release
 

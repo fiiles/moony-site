@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Moony",
-    "tagline": "Tus finanzas, todas juntas.",
+    "tagline": "Todo tu patrimonio neto. Solo en tus dispositivos.",
     "description": "Moony es una app gratuita para llevar el control de tus cuentas, inversiones y préstamos. Tus datos financieros se quedan en tus propios dispositivos. Para macOS, Windows, Linux y iPhone."
   },
   "nav": {
@@ -40,7 +40,7 @@
   },
   "hero": {
     "eyebrow": "Finanzas personales para tu ordenador y tu iPhone",
-    "lead": "Lleva el control de tus cuentas, inversiones y préstamos. Moony guarda tus datos financieros en tus propios dispositivos.",
+    "lead": "Moony guarda tus datos financieros cifrados y solo contigo. Sin registro y sin seguimiento.",
     "ctaDefault": "Descargar",
     "ctaMac": "Descargar para macOS",
     "ctaWin": "Descargar para Windows",
@@ -49,14 +49,11 @@
     "noteStrong": "Gratuita y de código abierto",
     "noteRest": "Versión {version}",
     "caption": "La aplicación real, con datos de ejemplo",
-    "alt": "Panel con el patrimonio neto, su evolución y los totales de un perfil de ejemplo",
-    "facts": {
-      "noAccount": "Sin registro",
-      "local": "Tus datos, contigo",
-      "offline": "Funciona sin conexión"
-    },
-    "ctaPreview": "Echa un vistazo",
-    "ctaPhone": "También para iPhone"
+    "alt": "Grabación de la aplicación: Resumen, Acciones y Proyección en el perfil de ejemplo",
+    "ctaPhone": "También para iPhone",
+    "sampleBadge": "Ejemplo",
+    "sampleStrong": "Se abre con un perfil de ejemplo.",
+    "sampleRest": "Sin registro y sin contraseña, con cuatro años de historial. Creas tu propio perfil cuando quieras."
   },
   "features": {
     "overview": {

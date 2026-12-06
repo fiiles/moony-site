@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Moony",
-    "tagline": "Vaše finance na jednom místě.",
+    "tagline": "Celé vaše čisté jmění. Jen na vašich zařízeních.",
     "description": "Moony je bezplatná aplikace pro přehled o účtech, investicích a půjčkách. Vaše finanční data zůstávají na vašich zařízeních. Pro macOS, Windows, Linux a iPhone."
   },
   "nav": {
@@ -40,7 +40,7 @@
   },
   "hero": {
     "eyebrow": "Osobní finance pro váš počítač a iPhone",
-    "lead": "Mějte přehled o účtech, investicích i půjčkách. Moony ukládá vaše finanční data na vašich zařízeních.",
+    "lead": "Moony ukládá vaše finanční data šifrovaně a jen u vás. Bez registrace a bez sledování.",
     "ctaDefault": "Stáhnout",
     "ctaMac": "Stáhnout pro macOS",
     "ctaWin": "Stáhnout pro Windows",
@@ -49,14 +49,11 @@
     "noteStrong": "Zdarma a open source",
     "noteRest": "Verze {version}",
     "caption": "Skutečná aplikace, ukázková data",
-    "alt": "Přehled s čistým jměním, jeho vývojem a součty ukázkového profilu",
-    "facts": {
-      "noAccount": "Bez registrace",
-      "local": "Data u vás",
-      "offline": "Funguje offline"
-    },
-    "ctaPreview": "Prohlédnout aplikaci",
-    "ctaPhone": "Také pro iPhone"
+    "alt": "Záznam z aplikace: Přehled, Akcie a Projekce v ukázkovém profilu",
+    "ctaPhone": "Také pro iPhone",
+    "sampleBadge": "Ukázka",
+    "sampleStrong": "Otevře se s ukázkovým profilem.",
+    "sampleRest": "Bez registrace a bez hesla, se čtyřmi roky historie. Vlastní profil si založíte, až budete chtít."
   },
   "features": {
     "overview": {

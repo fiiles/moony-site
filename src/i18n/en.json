@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Moony",
-    "tagline": "Your finances, all together.",
+    "tagline": "Your whole net worth. Only on your devices.",
     "description": "Moony is a free app for keeping track of your accounts, investments and loans. Your financial data stays on your own devices. For macOS, Windows, Linux and iPhone."
   },
   "nav": {
@@ -40,7 +40,7 @@
   },
   "hero": {
     "eyebrow": "Personal finance for your computer and iPhone",
-    "lead": "Keep track of your accounts, investments and loans. Moony keeps your financial data on your own devices.",
+    "lead": "Moony stores your financial data encrypted and only with you. No sign-up and no tracking.",
     "ctaDefault": "Download",
     "ctaMac": "Download for macOS",
     "ctaWin": "Download for Windows",
@@ -49,14 +49,11 @@
     "noteStrong": "Free and open source",
     "noteRest": "Version {version}",
     "caption": "The real app, with sample data",
-    "alt": "Dashboard with the net worth, its history and the totals of a sample profile",
-    "facts": {
-      "noAccount": "No sign-up",
-      "local": "Data stays with you",
-      "offline": "Works offline"
-    },
-    "ctaPreview": "Take a look inside",
-    "ctaPhone": "Also for iPhone"
+    "alt": "A recording of the app: Overview, Stocks and Projection in the sample profile",
+    "ctaPhone": "Also for iPhone",
+    "sampleBadge": "Sample",
+    "sampleStrong": "It opens with a sample profile.",
+    "sampleRest": "No sign-up and no password, with four years of history. You create your own profile when you are ready."
   },
   "features": {
     "overview": {

@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Moony",
-    "tagline": "Økonomien din, samlet på ett sted.",
+    "tagline": "Hele nettoformuen din. Bare på enhetene dine.",
     "description": "Moony er en gratis app for å holde oversikt over kontoer, investeringer og lån. De økonomiske dataene dine blir værende på dine egne enheter. For macOS, Windows, Linux og iPhone."
   },
   "nav": {
@@ -40,7 +40,7 @@
   },
   "hero": {
     "eyebrow": "Personlig økonomi for datamaskinen og iPhone",
-    "lead": "Hold oversikt over kontoer, investeringer og lån. Moony oppbevarer de økonomiske dataene dine på dine egne enheter.",
+    "lead": "Moony lagrer de økonomiske dataene dine kryptert og bare hos deg. Uten registrering og uten sporing.",
     "ctaDefault": "Last ned",
     "ctaMac": "Last ned for macOS",
     "ctaWin": "Last ned for Windows",
@@ -49,14 +49,11 @@
     "noteStrong": "Gratis og åpen kildekode",
     "noteRest": "Versjon {version}",
     "caption": "Den ekte appen, med eksempeldata",
-    "alt": "Oversikt med nettoformuen, utviklingen over tid og summene for en eksempelprofil",
-    "facts": {
-      "noAccount": "Uten registrering",
-      "local": "Dataene blir hos deg",
-      "offline": "Fungerer uten nett"
-    },
-    "ctaPreview": "Ta en titt inni appen",
-    "ctaPhone": "Også for iPhone"
+    "alt": "Opptak fra appen: Oversikt, Aksjer og Prognose i eksempelprofilen",
+    "ctaPhone": "Også for iPhone",
+    "sampleBadge": "Eksempel",
+    "sampleStrong": "Den åpnes med en eksempelprofil.",
+    "sampleRest": "Uten registrering og uten passord, med fire års historikk. Du oppretter din egen profil når du er klar."
   },
   "features": {
     "overview": {

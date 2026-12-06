@@ -1,6 +1,7 @@
 // src/lib/media-files.mjs: the poster size the page declares, and which recording a language shows.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { heroFiles, jpegSize } from '../src/lib/media-files.mjs';
 
 /** The smallest bytes jpegSize reads: SOI, a JFIF APP0 segment, a frame header `sof` of width × height, EOI. */
@@ -39,4 +40,18 @@ test('heroFiles falls back to English when the video or the poster is missing', 
   assert.equal(heroFiles('ja', only(['hero-loop-en.mp4', 'hero-loop-en-poster.jpg'])).locale, 'en');
   assert.equal(heroFiles('ja', only(['hero-loop-ja.mp4'])).video, 'hero-loop-en.mp4');
   assert.equal(heroFiles('ja', only(['hero-loop-ja-poster.jpg'])).poster, 'hero-loop-en-poster.jpg');
+});
+
+const registry = JSON.parse(readFileSync(new URL('../src/locales.json', import.meta.url), 'utf8'));
+const video = (f) => new URL(`../public/video/${f}`, import.meta.url);
+
+test('every registered language has its own recording and poster, all of one size', () => {
+  const sizes = new Set();
+  for (const { code } of registry) {
+    const files = heroFiles(code, (f) => existsSync(video(f)));
+    assert.equal(files.locale, code, `${code} falls back to English: public/video/hero-loop-${code}.mp4 or its poster is missing`);
+    const { width, height } = jpegSize(readFileSync(video(files.poster)));
+    sizes.add(`${width}x${height}`);
+  }
+  assert.equal(sizes.size, 1, `posters differ in size: ${[...sizes].join(', ')}`);
 });

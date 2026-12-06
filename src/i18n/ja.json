@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Moony",
-    "tagline": "お金のこと、ひとつにまとめて。",
+    "tagline": "あなたの純資産のすべてを、あなたのデバイスだけに。",
     "description": "Moony は、口座・投資・ローンを把握できる無料のアプリです。お金のデータは、お使いのデバイスの中にとどまります。macOS、Windows、Linux、iPhone に対応しています。"
   },
   "nav": {
@@ -40,7 +40,7 @@
   },
   "hero": {
     "eyebrow": "コンピュータと iPhone で使える個人向け家計管理",
-    "lead": "口座・投資・ローンを把握できます。Moony は、お金のデータをお使いのデバイスの中に保ちます。",
+    "lead": "Moony は、お金のデータを暗号化して、お使いのデバイスの中だけに保存します。登録も、追跡もありません。",
     "ctaDefault": "ダウンロード",
     "ctaMac": "macOS 版をダウンロード",
     "ctaWin": "Windows 版をダウンロード",
@@ -49,14 +49,11 @@
     "noteStrong": "無料・オープンソース",
     "noteRest": "バージョン {version}",
     "caption": "実際のアプリの画面（サンプルデータ）",
-    "alt": "サンプルプロフィールの純資産、その推移、合計額を表示したダッシュボード",
-    "facts": {
-      "noAccount": "登録不要",
-      "local": "データは手元に",
-      "offline": "オフラインで動作"
-    },
-    "ctaPreview": "中をのぞいてみる",
-    "ctaPhone": "iPhone にも対応"
+    "alt": "アプリの録画：サンプルプロフィールの概要、株式、予測",
+    "ctaPhone": "iPhone にも対応",
+    "sampleBadge": "サンプル",
+    "sampleStrong": "サンプルプロフィールで開きます。",
+    "sampleRest": "登録もパスワードも不要で、4年分の履歴があります。ご自身のプロフィールは、始めたくなったときに作成できます。"
   },
   "features": {
     "overview": {
