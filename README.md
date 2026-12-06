@@ -46,7 +46,11 @@ The plain build refuses to pass while any page carries the App Store placeholder
 - `_headers` - the response headers Cloudflare adds: a strict Content-Security-Policy (`script-src 'self'`, `style-src 'self'`, `connect-src 'none'`, no exceptions), HSTS, `nosniff`, referrer and permissions policies, and the cache rules for fonts, screenshots, `video/` and `_astro/`. Change it only to something equally strict; `check-dist` fails the build otherwise.
 - `_redirects` - holds only a comment. Cloudflare does not support domain-level redirects in this file, so the `www` to apex redirect is a Redirect Rule on the domain's zone (see Deploying, section 3).
 - `robots.txt` - allows everything and names the sitemap (the build rewrites the address to match `SITE_URL` and `BASE_PATH`).
-- `js/os.js` - the only script on the site: it labels the home page download links for the visitor’s operating system, links to the matching installer section and highlights that system on the download page. All systems stay available, and phones keep the generic choices. It is a file of its own so that no inline script is needed.
+- `js/lang.js` - the language script, on every page (see below).
+- `js/os.js` - on every page: it labels the home page download links for the visitor’s operating system, links to the matching installer section and highlights that system on the download page. All systems stay available, and phones keep the generic choices.
+- `js/motion.js` - the landing page only: holds the hero recording on its poster while the visitor's system asks for reduced motion; a classic blocking script in the head so it is in place before the video can start.
+
+  Each script is a file of its own because the CSP allows no inline script, and none may use a network API (check-dist scans them).
 - `screenshots/` - the app pictures, 1440 px wide (`<name>.png` and `<name>-cs.png`), each with a 720 px copy (`<name>-720.png`, `<name>-cs-720.png`) that phones download through `srcset`. To refresh them, replace the 1440 px files under the same names, then recreate the copies, regenerate WebP variants and build:
 
   ```bash
