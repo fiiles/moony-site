@@ -328,10 +328,6 @@ footer { padding: 44px 0 40px; border-top: 1px solid var(--line-sidebar); color:
   .hero-grid { gap: 28px; }
   .hero-copy h1 { letter-spacing: -0.05em; }
 }
-@media (max-width: 560px) {
-  .hero-copy h1 { font-size: 34px; }
-  .open-list, .more-grid { grid-template-columns: minmax(0, 1fr); }
-}
 @media (max-width: 520px) {
   .lang-menu__name { display: none; }
   .lang-menu__code { display: inline; }
@@ -381,6 +377,12 @@ footer { padding: 44px 0 40px; border-top: 1px solid var(--line-sidebar); color:
   .page-head h1, .notfound h1 { font-size: 36px; }
   .foot-grid { grid-template-columns: 1fr; }
 }
+/* Phones: after the other breakpoints so these win. One column, a smaller h1, and a last-resort break for long words in any language. */
+@media (max-width: 560px) {
+  .hero-copy h1 { font-size: 34px; }
+  .open-list, .more-grid { grid-template-columns: minmax(0, 1fr); }
+}
+h1, h2, h3, .open-item b, .open-item small, .more p, .side-card p, .start-steps p { overflow-wrap: break-word; }
 
 /* ---- Markdown pages ---- */
 /* The page resets p, a, ul and headings globally, so everything a rendered repo document needs is restored here. */
