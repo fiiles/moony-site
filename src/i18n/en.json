@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Moony",
-    "tagline": "Your finances, all together.",
+    "tagline": "Your whole net worth. Only on your devices.",
     "description": "Moony is a free app for keeping track of your accounts, investments and loans. Your financial data stays on your own devices. For macOS, Windows, Linux and iPhone."
   },
   "nav": {
@@ -40,7 +40,7 @@
   },
   "hero": {
     "eyebrow": "Personal finance for your computer and iPhone",
-    "lead": "Keep track of your accounts, investments and loans. Moony keeps your financial data on your own devices.",
+    "lead": "Moony stores your financial data encrypted and only with you. No sign-up and no tracking.",
     "ctaDefault": "Download",
     "ctaMac": "Download for macOS",
     "ctaWin": "Download for Windows",
@@ -49,63 +49,91 @@
     "noteStrong": "Free and open source",
     "noteRest": "Version {version}",
     "caption": "The real app, with sample data",
-    "alt": "Dashboard with the net worth, its history and the totals of a sample profile",
-    "facts": {
-      "noAccount": "No sign-up",
-      "local": "Data stays with you",
-      "offline": "Works offline"
-    },
-    "ctaPreview": "Take a look inside",
-    "ctaPhone": "Also for iPhone"
+    "alt": "A recording of the app: Overview, Stocks and Projection in the sample profile",
+    "ctaPhone": "Also for iPhone",
+    "sampleBadge": "Sample",
+    "sampleStrong": "It opens with a sample profile.",
+    "sampleRest": "No sign-up and no password, with four years of history. You create your own profile when you are ready."
   },
   "features": {
-    "overview": {
-      "title": "See where you stand.",
-      "text": "Account balances, investments and the debt you still owe. One overview, built around what you want to track.",
+    "money": {
+      "eyebrow": "Cashflow",
+      "title": "Where the money goes",
+      "text": "Drop a whole year of statements into Moony and see right after the import where the money went: by month and by category.",
       "bullets": [
-        "Assets and debts together",
-        "Income and spending in context",
-        "Investments over time"
+        "Import your bank’s export: CSV, CAMT.053, MT940, OFX/QFX and QIF",
+        "Payments are sorted into categories by rules you can edit",
+        "Duplicate payments are skipped, and an import can be undone",
+        "Limits and spending plans for holidays or gifts"
       ],
-      "alt": "The totals of assets, liabilities and free cash of a sample profile, with the deadlines and reminders coming up next"
+      "small": "Moony does not connect to your bank: you import a file you download from it.",
+      "alt": "Cashflow of the sample profile: income and spending by month, and spending by category"
     },
-    "import": {
-      "title": "Start with a bank statement.",
-      "text": "Import a statement to see where your money goes and how much is left. Organise transactions into categories and set rules for next time.",
+    "stocks": {
+      "eyebrow": "Stocks",
+      "title": "How your stocks are doing",
+      "text": "Every position with its current price, value and return. Stocks, ETFs and crypto, with what you put in kept apart from what it earned.",
       "bullets": [
-        "Income and spending, month by month",
-        "Duplicate transactions are skipped",
-        "Undo an import if you need to"
-      ],
-      "alt": "Bank account page with the balance, a 12-month chart of incoming and outgoing money and the start of the transaction ledger",
-      "formatsTitle": "Supported formats",
-      "formats": "CSV with column detection, CAMT.053, MT940, OFX/QFX and QIF. Direct bank connections are not available yet."
-    },
-    "investments": {
-      "title": "Follow your investments over time.",
-      "text": "See what you put in and what your investments earned. Track stocks, ETFs and crypto, and follow the value of your portfolio.",
-      "bullets": [
-        "Returns and dividends received",
-        "A report of your sales with the result of each one",
         "Up-to-date stock and crypto prices",
+        "Dividends received and the result of every sale",
         "Import from XTB, Trading 212, Degiro and IBKR"
       ],
-      "alt": "Stock analysis with time-weighted and money-weighted return, a return chart split by region and a drawdown panel"
+      "small": "A deeper analysis is one click away: time-weighted return, dividends, drawdown from the peak.",
+      "alt": "The sample profile’s stock list with the value and return of each position"
     },
-    "otherInstruments": {
-      "title": "Property, insurance and loans, too",
-      "text": "Bring property, insurance policies and loans into your overview. Keep their values, payments and important dates together.",
+    "projection": {
+      "eyebrow": "Projection",
+      "title": "Where you’ll be in twenty years",
+      "text": "Moony takes what you own and owe today and shows where it could lead: with the returns you choose and what you put aside each month.",
       "bullets": [
-        "Property: valuations, rent and costs",
-        "Insurance: payments, dates and documents",
-        "Loans: repayments and outstanding debt"
+        "A range between a worse and a better scenario",
+        "How much comes from deposits and how much from compounding",
+        "When your loans are paid off"
       ],
-      "alt": "Loan overview with outstanding balances, interest rates and a chart of debt over time"
+      "small": "It is not a forecast, it is a model.",
+      "alt": "The sample profile’s net worth projected over 20 years with the scenario range"
     }
+  },
+  "more": {
+    "title": "What else you can track",
+    "text": "Everything that belongs to what you own, in one overview.",
+    "items": {
+      "realEstate": {
+        "name": "Real estate",
+        "line": "Valuations, rent and costs.",
+        "datum": "Flat, 62 m² · **€334,000**"
+      },
+      "loans": {
+        "name": "Loans and mortgages",
+        "line": "Repayment schedule, extra payments, the debt that remains.",
+        "datum": "Mortgage · **€141,800** left until 2044"
+      },
+      "insurance": {
+        "name": "Insurance",
+        "line": "Payments, dates and documents for your policies.",
+        "datum": "Home · **€214** a year"
+      },
+      "crypto": {
+        "name": "Crypto",
+        "line": "Holdings and their history.",
+        "datum": "BTC, ETH · **€11,380**"
+      },
+      "assets": {
+        "name": "Bonds and other assets",
+        "line": "Coupons and maturities.",
+        "datum": "Savings bond · matures **2029**"
+      },
+      "deadlines": {
+        "name": "What's coming up",
+        "line": "Dates that are easy to miss, in one place.",
+        "datum": "Car insurance: the notice period ends **in 18 days**"
+      }
+    },
+    "foot": "Plus bank accounts, spending plans and a stock watchlist."
   },
   "phone": {
     "title": "Moony on your iPhone.",
-    "text": "The iPhone app works on its own, with its own encrypted data. Check your net worth, import a statement from the share sheet and photograph a contract, wherever you are.",
+    "text": "A separate app with its own encrypted data. Check your net worth, import a statement from the share sheet and photograph a contract, wherever you are.",
     "bullets": [
       "Net worth, cashflow and budgets",
       "Statement import from the share sheet",
@@ -114,87 +142,77 @@
     "cta": "Download on the App Store",
     "note": "Free. For iPhone with iOS 15 or newer.",
     "transfer": "Already use Moony on a computer? Restore a backup on the phone, or keep both in step with sync.",
-    "android": "Android",
-    "soon": "Coming soon",
+    "android": "An Android version is on its way.",
     "alt": "The overview of a sample profile in Moony on an iPhone"
   },
-  "tracks": {
-    "title": "What else can you track?",
+  "open": {
+    "title": "Open, and yours.",
+    "text": "For people who want to know how things work and keep them in their own hands.",
     "items": {
-      "bank": {
-        "name": "Bank accounts",
-        "line": "Statements, rules"
+      "source": {
+        "name": "Open source",
+        "line": "All the code on GitHub under the AGPL-3.0 licence."
       },
-      "cashflow": {
-        "name": "Cashflow",
-        "line": "Report, plan, limits"
+      "folder": {
+        "name": "Data in one folder",
+        "line": "An encrypted database on your computer, a backup in one file."
       },
-      "spendingPlans": {
-        "name": "Spending plans",
-        "line": "Holidays, renovations, gifts"
+      "mcp": {
+        "name": "Talks to your AI agent",
+        "line": "Through MCP with Claude or another client, when you turn it on."
       },
-      "stocks": {
-        "name": "Stocks and ETFs",
-        "line": "Returns, dividends, watchlist"
+      "server": {
+        "name": "Sync through your own server",
+        "line": "An open-source server at home, on a NAS or on a rented machine."
       },
-      "crypto": {
-        "name": "Crypto",
-        "line": "Holdings, history"
+      "imports": {
+        "name": "Statement import",
+        "line": "Bank exports: CSV, CAMT.053, MT940, OFX/QFX, QIF. Brokers: XTB, Trading 212, Degiro, IBKR."
       },
-      "realEstate": {
-        "name": "Real estate",
-        "line": "Values, rent, costs"
+      "export": {
+        "name": "Export",
+        "line": "Export your data to a file at any time."
       },
-      "assets": {
-        "name": "Bonds and other assets",
-        "line": "Coupons, maturities"
+      "languages": {
+        "name": "10 languages",
+        "line": "Light and dark mode."
       },
-      "loans": {
-        "name": "Loans",
-        "line": "Schedules, extra payments"
-      },
-      "insurance": {
-        "name": "Insurance",
-        "line": "Payment calendar"
+      "currencies": {
+        "name": "45 currencies",
+        "line": "Totals and charts in the main currency you choose."
       }
     },
-    "foot": "10 languages · 45 supported currencies · Light and dark mode"
+    "code": "Code on GitHub →",
+    "feedback": "Share your feedback →"
   },
   "trust": {
     "title": "Your finances stay yours.",
     "cards": {
       "requests": {
         "title": "No tracking",
-        "text": "No analytics or usage statistics. Prices, exchange rates, company logos and updates are checked online, and sync, if you set it up, talks to your own sync server. Price and logo services see the symbols you track, not your balances."
+        "text": "No analytics or usage statistics."
       },
       "disk": {
         "title": "Encrypted data",
-        "text": "Records and attachments are encrypted on your device. Exported files and saved copies are unencrypted, so keep them somewhere safe."
+        "text": "Records and attachments are encrypted on your device."
       },
       "keys": {
         "title": "Backups you control",
-        "text": "Back up your data to a file or export it. Save your recovery key during setup so you can reset a forgotten password."
+        "text": "Save a backup to a file; the recovery key helps if you lose your password."
       }
     },
-    "link": "Read the privacy details →"
-  },
-  "sync": {
-    "title": "Keep your devices in step.",
-    "badge": "Experimental",
-    "text": "Sync keeps the same data on your computers and your iPhone. It is optional and stays off until you set it up. Your data is encrypted on your device before it leaves, and the server that passes it on has no key to read it.",
-    "own": {
-      "title": "Your own server",
-      "text": "Sync runs through a small server that you, or someone you trust, run: at home, on a NAS or on a rented machine. It is open source.",
-      "link": "Moony sync server on GitHub →"
+    "link": "Read the privacy details →",
+    "sync": {
+      "title": "Sync between devices",
+      "badge": "Experimental",
+      "text": "Encrypted sync of your computers and iPhone through a server that you, or someone you trust, run. A hosted Moony Cloud is on its way.",
+      "link": "How sync works →"
     },
-    "cloud": {
-      "title": "Moony Cloud",
-      "badge": "Coming soon",
-      "text": "A hosted server run by the project, for people who would rather not run their own."
-    },
-    "note": "Sync is new and experimental. Keep making backups: sync carries every change, deletions included, to your other devices.",
-    "seen": "The server stores only encrypted data. Whoever runs it can see when and how much you sync, not what.",
-    "link": "How to set it up →"
+    "assistant": {
+      "title": "AI assistant through MCP",
+      "text": "Connect Moony to Claude or another AI agent and talk your finances through with it. The client processes the data, usually in its provider’s cloud.",
+      "link": "AI integration →"
+    }
   },
   "assistant": {
     "title": "Connect an AI assistant to your finances",
@@ -237,8 +255,7 @@
       "archsArm": "x86_64 and ARM64"
     },
     "all": "Choose another system →",
-    "intro": "Free for macOS, Windows, Linux and iPhone. No sign-up or trial period.",
-    "notice": "Windows may show a security warning on first launch because the installer is not signed yet. Read the installation notes before downloading."
+    "intro": "Free for macOS, Windows, Linux and iPhone. No sign-up or trial period."
   },
   "downloadPage": {
     "metaTitle": "Download Moony {version} for macOS, Windows and Linux",
@@ -370,6 +387,10 @@
     "eyebrow": "Before you get started",
     "title": "Frequently asked questions",
     "items": {
+      "sample": {
+        "q": "Can I try Moony without entering my own data?",
+        "a": "Yes. On first launch you can open the sample profile of a made-up person with four years of history: accounts, stocks, crypto, a flat with a mortgage, and insurance. No password and no setup. You can change, add and delete anything in it. When you want to start with your own data, you create your own profile; nothing from the sample is carried over."
+      },
       "free": {
         "q": "Is it really free?",
         "a": "Yes: Moony is open source under the AGPL-3.0 licence, with no trial and no account."
@@ -409,6 +430,10 @@
     "text": "There is no need to add everything at once. Bring in other accounts and investments whenever you are ready.",
     "steps": [
       {
+        "title": "Look around first",
+        "text": "A sample profile with four years of history comes with the app."
+      },
+      {
         "title": "Create your profile",
         "text": "Choose your currency and password. Save your recovery key."
       },
@@ -421,33 +446,6 @@
         "text": "Add more of what you want to track as you go."
       }
     ]
-  },
-  "about": {
-    "title": "An independent open-source project",
-    "text": "Missing a feature or found something that could work better? Join the conversation on GitHub and help improve Moony.",
-    "link": "Share your feedback →"
-  },
-  "assistantPreview": {
-    "title": "Ask an AI agent about your finances",
-    "text": "Connect Moony to your AI agent through MCP. Give it context for analysis and suggestions based on your situation.",
-    "examplesTitle": "For example, you could ask",
-    "examples": [
-      "What share of my portfolio is in my three largest investments?",
-      "Estimate my apartment’s value using its details in Moony and current listings."
-    ],
-    "marketNote": "For a property estimate, the agent also needs current market information.",
-    "privacyNote": "The integration is off by default. Enabling it gives your chosen AI client access to your data, which it may process in its provider’s cloud.",
-    "link": "How to set it up →",
-    "diagram": {
-      "caption": "Connect the finances stored in Moony to your AI agent through MCP, giving it context for personal analysis and suggestions.",
-      "dataTitle": "Your finances in Moony",
-      "dataText": "Accounts, investments, property and debts.",
-      "agentTitle": "Your AI agent",
-      "agentText": "Claude or another client that supports MCP.",
-      "resultTitle": "Analysis and suggestions",
-      "resultText": "Based on your data and your situation.",
-      "analysis": "Analysis"
-    }
   },
   "help": {
     "metaTitle": "Help · Moony",
@@ -635,5 +633,21 @@
       "title": "Still stuck?",
       "text": "Ask in [GitHub Discussions](discussions) or, for a bug, [open an issue](issues). Never paste balances or statements there. Security problems go through the [security policy](security), not a public issue."
     }
+  },
+  "projectionModel": {
+    "figureLabel": "A projection model of the sample profile with a monthly deposit slider",
+    "badge": "Sample data",
+    "label": "Net worth in 20 years",
+    "delta": "{gain} compared with today · scenarios {low} to {high}",
+    "axisToday": "Today",
+    "legendExpected": "Expected path",
+    "legendBand": "Scenario range ± 2 percentage points",
+    "legendBase": "Today’s net worth + deposits without growth",
+    "deposit": "Monthly deposit",
+    "depositNote": "Compound growth with monthly deposits. In the app you set the deposit and the return for each asset class.",
+    "contrib": "Deposits over 20 years",
+    "contribNote": "{amount} a month",
+    "growth": "Growth from returns",
+    "growthNote": "compound growth"
   }
 }

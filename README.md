@@ -12,7 +12,7 @@ The `.npmrc` in this repository pins the npm registry to https://registry.npmjs.
 npm ci && npm run build
 ```
 
-The output lands in `dist/`. `npm run build` also runs the token check before the build and `scripts/check-dist.mjs` after it. The checks fail the build when a page would break the site's promises: a request to another host, an inline script or style (the Content-Security-Policy allows none), a missing canonical or hreflang link, a broken internal link or asset, an exclamation mark in an h1 to h3, an over-budget group of files (English root HTML over 320 KB, the HTML of one locale folder over 160 KB, or shared CSS, JS and fonts over 192 KB; screenshots and social images excluded), a locale without its six pages, the App Store placeholder on a page (see below), or a weakened `_headers` file. It also writes the right `Sitemap:` line into `dist/robots.txt`.
+The output lands in `dist/`. `npm run build` also runs the token check before the build and `scripts/check-dist.mjs` after it. The checks fail the build when a page would break the site's promises: a request to another host, an inline script or style (the Content-Security-Policy allows none), a missing canonical or hreflang link, a broken internal link or asset, an exclamation mark in an h1 to h3, a `<video>` (the hero recording is an animated AVIF), a hero `<source>` without `type="image/avif"` and `media="(prefers-reduced-motion: no-preference)"` or a hero `<img>` without alt text and a JPEG poster of its own width and height, a recording over 3 MB or a poster over 300 KB, an over-budget group of files (English root HTML over 320 KB, the HTML of one locale folder over 160 KB, or shared CSS, JS and fonts over 192 KB; screenshots, videos and social images excluded), a locale without its six pages, the App Store placeholder on a page (see below), or a weakened `_headers` file. It also writes the right `Sitemap:` line into `dist/robots.txt`.
 
 ### The iPhone app
 
@@ -43,18 +43,17 @@ The plain build refuses to pass while any page carries the App Store placeholder
 
 ## What lives in `public/`
 
-- `_headers` - the response headers Cloudflare adds: a strict Content-Security-Policy (`script-src 'self'`, `style-src 'self'`, `connect-src 'none'`, no exceptions), HSTS, `nosniff`, referrer and permissions policies, and the cache rules for fonts, screenshots and `_astro/`. Change it only to something equally strict; `check-dist` fails the build otherwise.
+- `_headers` - the response headers Cloudflare adds: a strict Content-Security-Policy (`script-src 'self'`, `style-src 'self'`, `connect-src 'none'`, no exceptions), HSTS, `nosniff`, referrer and permissions policies, and the cache rules for fonts, screenshots, `video/` and `_astro/`. Change it only to something equally strict; `check-dist` fails the build otherwise.
 - `_redirects` - holds only a comment. Cloudflare does not support domain-level redirects in this file, so the `www` to apex redirect is a Redirect Rule on the domain's zone (see Deploying, section 3).
 - `robots.txt` - allows everything and names the sitemap (the build rewrites the address to match `SITE_URL` and `BASE_PATH`).
-- `js/os.js` - the only script on the site: it labels the home page download links for the visitor’s operating system, links to the matching installer section and highlights that system on the download page. All systems stay available, and phones keep the generic choices. It is a file of its own so that no inline script is needed.
-- `screenshots/` - the app pictures, 1440 px wide (`<name>.png` and `<name>-cs.png`), each with a 720 px copy (`<name>-720.png`, `<name>-cs-720.png`) that phones download through `srcset`. To refresh them, replace the 1440 px files under the same names, then recreate the copies, regenerate WebP variants and build:
+- `js/lang.js` - the language script, on every page (see below).
+- `js/os.js` - on every page: it labels the home page download links for the visitor’s operating system, links to the matching installer section and highlights that system on the download page. All systems stay available, and phones keep the generic choices.
+- `js/projection.js` - the landing page's projection model: one slider for the monthly deposit; its numbers come from `src/data/projection-model.json`, read off the sample profile's Projection screen; without script the Projection screenshot stays.
+  Each script is a file of its own because the CSP allows no inline script, and none may use a network API (check-dist scans them).
+- `video/` - the hero recording, one animated `hero-loop-<code>.avif` (about 20 s, silent, 1284 × 1050, about 1 MB) and one `hero-loop-<code>-poster.jpg` per language; a language without its pair shows the English one. It is an animated image, not a `<video>`, so it plays on its own like an animation everywhere, with no play button even where a power-saving mode blocks video autoplay (Safari in Low Power Mode); a visitor who asks for reduced motion sees the poster. Made with `docs/specs/2026-12-06-hero-loop/record.mjs` and `encode.py` in the app repository (`encode.py` writes the AVIF next to the MP4; only the AVIF and the poster go here); re-record after a release that changes the Overview, Stocks or Projection screens.
+- `screenshots/` - the landing pictures: `cashflow`, `stocks` and `projection` per language, plus the English `phone-overview`. English is `<name>.png`, another language `<name>-<code>.png`; a language without its own file shows the English one. Each picture has a 720 px copy (`<name>-720.png`) that phones download through `srcset`, and WebP twins of both. After replacing a picture, run `npm run shots:optimize` (it writes the 720 px copies and the WebP twins; requires cwebp, and sips or ImageMagick; not needed for a normal build). The pictures come from the sample profile: run `record.mjs --shots` in the app repository (`docs/specs/2026-12-06-hero-loop/`, on a scratch HOME that holds only the sample profile), then `node scripts/import-shots.mjs <stills-dir>` (crops the sidebar off and writes the three pictures per language) and `npm run shots:optimize`. The videos come from `record.mjs` and `encode.py` the same way. Redo both after a release that changes the Overview, Stocks, Cashflow or Projection screens.
 
-  ```bash
-  for f in public/screenshots/*.png; do case "$f" in *-720.png) ;; *) sips -Z 720 "$f" --out "${f%.png}-720.png";; esac; done
-  npm run shots:optimize # requires cwebp (WebP tools); not needed for a normal build
-  ```
-
-The landing page uses four screenshots: dashboard, account detail, investment analysis and loans. Each has same-origin WebP sources with PNG fallback; the dashboard also has a 740 × 520 close-up for screens up to 600 px wide. Recheck the crop in `scripts/optimize-shots.mjs` if the app layout changes. A short AI integration section on the home page shows example questions and explains the optional data sharing. Full setup instructions live at `/ai-integration/` and `/<code>/ai-integration/`, linked from the footer.
+The "Your finances stay yours" section on the home page ends with two compact cards, one for sync (linking to the Help) and one for the AI assistant (linking to `/ai-integration/` and `/<code>/ai-integration/`, where the full setup instructions live; the page is also linked from the footer).
 
 The Help lives at `/help/` and `/<code>/help/`, linked from the footer and the download page. It is one page per language with nine anchored sections (first start, forgotten password, importing statements, backup and a new computer, iPhone, sync, updates and uninstalling, AI assistant, more help), built by `src/components/HelpPage.astro` from the `help.*` strings of the dictionaries. It is one page rather than six because every page costs about 8 KB of layout against the size budget. Every menu name in it comes from the app's own interface strings for that language (each dictionary uses the app's translation); recheck them when the app renames a setting.
 
@@ -163,9 +162,10 @@ curl -s https://moonyfinance.com/ | diff - dist/index.html && echo "identical: n
 curl -sI https://moonyfinance.com/ | grep -iE 'content-security-policy|strict-transport|x-frame|x-content-type|referrer-policy|permissions-policy'
 curl -sI https://www.moonyfinance.com/download/ | grep -iE '^HTTP|^location'
 curl -s https://moonyfinance.com/robots.txt | diff - dist/robots.txt && echo "identical: robots.txt untouched"
+curl -sI https://moonyfinance.com/video/hero-loop-en.avif | grep -iE '^HTTP|content-type'
 ```
 
-The first command must print `identical` (any difference means something between the repository and the visitor changed the HTML; look at the diff). The second must list the six headers from `public/_headers`. The third must show a `301` to `https://moonyfinance.com/download/` (it only does once the Redirect Rule from section 3 is deployed). The fourth must print `identical` as well; `dist/robots.txt` names `https://moonyfinance.com/sitemap-index.xml`, and a difference usually means Bot Preference Sync (section 4) is still on. In a browser, open the developer tools on the home page: the Network tab lists only `moonyfinance.com` and the Console shows no errors. The `Strict-Transport-Security` header carries `includeSubDomains; preload`, so every future subdomain of `moonyfinance.com` must also answer over HTTPS; only submit the domain to https://hstspreload.org when you are sure of that.
+The first command must print `identical` (any difference means something between the repository and the visitor changed the HTML; look at the diff). The second must list the six headers from `public/_headers`. The third must show a `301` to `https://moonyfinance.com/download/` (it only does once the Redirect Rule from section 3 is deployed). The fourth must print `identical` as well; `dist/robots.txt` names `https://moonyfinance.com/sitemap-index.xml`, and a difference usually means Bot Preference Sync (section 4) is still on. The fifth must answer `200` with `content-type: image/avif`: the hero recording is an animated AVIF. In a browser, open the developer tools on the home page: the Network tab lists only `moonyfinance.com` and the Console shows no errors. The `Strict-Transport-Security` header carries `includeSubDomains; preload`, so every future subdomain of `moonyfinance.com` must also answer over HTTPS; only submit the domain to https://hstspreload.org when you are sure of that.
 
 ### 6. After each app release
 
@@ -174,6 +174,8 @@ npm run content:sync && npm run tokens:sync
 npm test && npm run build
 git add -A && git commit -m "chore: sync v0.x.y" && git push
 ```
+
+Also refresh `src/data/projection-model.json` when the sample profile's numbers change (today's net worth and the 20-year net worth on its Projection screen).
 
 `content:sync` refreshes the snapshots of the app's Privacy, Security and Changelog and the latest release (version, date, download links and sizes); `tokens:sync` copies the design tokens. Running the build first matters: its checks fail on a broken link or anchor in the new text, and a failed build on Cloudflare leaves the previous version online. Cloudflare rebuilds on the push. If the app's screenshots changed, replace the files in `public/screenshots/` first (1440 px wide, same names) and recreate the 720 px copies and WebP variants (see "What lives in `public/`").
 

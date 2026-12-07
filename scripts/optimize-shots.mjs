@@ -1,34 +1,30 @@
-// Run after replacing a screenshot or its 720 px PNG copy. Requires cwebp on PATH (the phone picture's 720 px copy also needs sips or ImageMagick).
-// PNG originals stay as fallbacks. Only screenshots used on the landing page need WebP.
-import { existsSync } from 'node:fs';
+// Run after replacing a landing picture (public/screenshots/<name>.png for English, <name>-<code>.png for another language).
+// Writes each picture's 720 px wide copy (<name>[-<code>]-720.png) and a WebP twin of both. Requires cwebp, and sips or ImageMagick.
+// PNG files stay as fallbacks. A language without its own picture shows the English one (src/lib/shots.ts).
+import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+
 const dir = fileURLToPath(new URL('../public/screenshots/', import.meta.url));
-for (const name of ['dashboard', 'account-detail', 'stocks-analysis', 'loans']) {
-  for (const locale of ['', '-cs']) {
-    for (const size of ['', '-720']) {
-      const stem = dir + name + locale + size;
-      if (!existsSync(stem + '.png')) continue; // Some screens have no separate Czech image.
-      execFileSync('cwebp', ['-quiet', '-q', '88', '-m', '6', stem + '.png', '-o', stem + '.webp']);
-    }
-  }
-}
-// The iPhone picture (public/screenshots/phone-overview.png, English only, portrait) is optional: skip it while the PNG is absent.
-// Its 720 px copy is made here (resized to 720 px wide), then both files get a WebP twin. The page references all of them once the copy exists.
-const phone = dir + 'phone-overview';
-if (!existsSync(phone + '.png')) console.log('screenshots: phone-overview.png is not there yet, skipped');
-else {
+const registry = JSON.parse(readFileSync(new URL('../src/locales.json', import.meta.url), 'utf8'));
+const NAMES = ['cashflow', 'stocks', 'projection', 'phone-overview'];
+
+function copy720(stem) {
   try {
-    execFileSync('sips', ['--resampleWidth', '720', phone + '.png', '--out', phone + '-720.png'], { stdio: 'ignore' });
+    execFileSync('sips', ['--resampleWidth', '720', `${stem}.png`, '--out', `${stem}-720.png`], { stdio: 'ignore' });
   } catch {
-    execFileSync('magick', [phone + '.png', '-resize', '720x', phone + '-720.png']);
+    execFileSync('magick', [`${stem}.png`, '-resize', '720x', `${stem}-720.png`]);
   }
-  for (const size of ['', '-720']) execFileSync('cwebp', ['-quiet', '-q', '88', '-m', '6', phone + size + '.png', '-o', phone + size + '.webp']);
 }
-// A close-up of net worth and the first totals, readable at phone widths.
-// Recheck the crop if the dashboard layout changes (currently a 1440 × 900 screenshot).
-for (const locale of ['', '-cs']) {
-  const stem = dir + 'dashboard' + locale;
-  execFileSync('cwebp', ['-quiet', '-q', '90', '-m', '6', '-crop', '300', '196', '740', '520', stem + '.png', '-o', stem + '-mobile.webp']);
+
+let count = 0;
+for (const name of NAMES) {
+  for (const { code } of registry) {
+    const stem = dir + name + (code === 'en' ? '' : `-${code}`);
+    if (!existsSync(`${stem}.png`)) continue;
+    copy720(stem);
+    for (const size of ['', '-720']) execFileSync('cwebp', ['-quiet', '-q', '88', '-m', '6', `${stem}${size}.png`, '-o', `${stem}${size}.webp`]);
+    count++;
+  }
 }
-console.log('screenshots: WebP files and mobile dashboard crops updated');
+console.log(`screenshots: ${count} pictures, each with a 720 px copy and WebP twins`);

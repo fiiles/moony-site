@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Moony",
-    "tagline": "Tus finanzas, todas juntas.",
+    "tagline": "Todo tu patrimonio neto. Solo en tus dispositivos.",
     "description": "Moony es una app gratuita para llevar el control de tus cuentas, inversiones y préstamos. Tus datos financieros se quedan en tus propios dispositivos. Para macOS, Windows, Linux y iPhone."
   },
   "nav": {
@@ -40,7 +40,7 @@
   },
   "hero": {
     "eyebrow": "Finanzas personales para tu ordenador y tu iPhone",
-    "lead": "Lleva el control de tus cuentas, inversiones y préstamos. Moony guarda tus datos financieros en tus propios dispositivos.",
+    "lead": "Moony guarda tus datos financieros cifrados y solo contigo. Sin registro y sin seguimiento.",
     "ctaDefault": "Descargar",
     "ctaMac": "Descargar para macOS",
     "ctaWin": "Descargar para Windows",
@@ -49,63 +49,91 @@
     "noteStrong": "Gratuita y de código abierto",
     "noteRest": "Versión {version}",
     "caption": "La aplicación real, con datos de ejemplo",
-    "alt": "Panel con el patrimonio neto, su evolución y los totales de un perfil de ejemplo",
-    "facts": {
-      "noAccount": "Sin registro",
-      "local": "Tus datos, contigo",
-      "offline": "Funciona sin conexión"
-    },
-    "ctaPreview": "Echa un vistazo",
-    "ctaPhone": "También para iPhone"
+    "alt": "Grabación de la aplicación: Resumen, Acciones y Proyección en el perfil de ejemplo",
+    "ctaPhone": "También para iPhone",
+    "sampleBadge": "Ejemplo",
+    "sampleStrong": "Se abre con un perfil de ejemplo.",
+    "sampleRest": "Sin registro y sin contraseña, con cuatro años de historial. Creas tu propio perfil cuando quieras."
   },
   "features": {
-    "overview": {
-      "title": "Ten clara tu situación.",
-      "text": "Saldos de cuentas, inversiones y deudas pendientes. Una sola vista, organizada en torno a lo que quieres seguir.",
+    "money": {
+      "eyebrow": "Flujo de caja",
+      "title": "A dónde se va el dinero",
+      "text": "Arrastra a Moony los extractos de todo un año y comprueba nada más importarlos adónde fue el dinero: por meses y por categorías.",
       "bullets": [
-        "Activos y deudas juntos",
-        "Ingresos y gastos en contexto",
-        "Inversiones a lo largo del tiempo"
+        "Importa la exportación de tu banco: CSV, CAMT.053, MT940, OFX/QFX y QIF",
+        "Los pagos se clasifican en categorías según reglas que puedes editar",
+        "Los pagos duplicados se omiten y una importación se puede deshacer",
+        "Límites y planes de gasto para vacaciones o regalos"
       ],
-      "alt": "Los totales de activos, pasivos y efectivo libre de un perfil de ejemplo, con los próximos vencimientos y recordatorios"
+      "small": "Moony no se conecta a tu banco: importas un archivo que descargas de él.",
+      "alt": "Flujo de caja del perfil de ejemplo: ingresos y gastos por meses y gastos por categorías"
     },
-    "import": {
-      "title": "Empieza con un extracto bancario.",
-      "text": "Importa un extracto para ver adónde va tu dinero y cuánto te queda. Organiza los movimientos en categorías y define reglas para la próxima vez.",
+    "stocks": {
+      "eyebrow": "Acciones",
+      "title": "Cómo van tus acciones",
+      "text": "Cada posición con su precio actual, su valor y su rentabilidad. Acciones, ETF y cripto, con lo que aportas separado de lo que ha ganado.",
       "bullets": [
-        "Ingresos y gastos, mes a mes",
-        "Los movimientos duplicados se omiten",
-        "Deshaz una importación si lo necesitas"
-      ],
-      "alt": "Página de una cuenta bancaria con el saldo, un gráfico de 12 meses de entradas y salidas de dinero y el principio del listado de movimientos",
-      "formatsTitle": "Formatos compatibles",
-      "formats": "CSV con detección de columnas, CAMT.053, MT940, OFX/QFX y QIF. La conexión directa con bancos aún no está disponible."
-    },
-    "investments": {
-      "title": "Sigue tus inversiones a lo largo del tiempo.",
-      "text": "Mira cuánto has aportado y cuánto han ganado tus inversiones. Sigue acciones, ETF y criptomonedas, y la evolución del valor de tu cartera.",
-      "bullets": [
-        "Rentabilidad y dividendos recibidos",
-        "Un informe de tus ventas con el resultado de cada una",
         "Precios actualizados de acciones y criptomonedas",
+        "Dividendos recibidos y el resultado de cada venta",
         "Importación desde XTB, Trading 212, Degiro e IBKR"
       ],
-      "alt": "Análisis de acciones con rentabilidad ponderada por tiempo y por dinero, un gráfico de rentabilidad por regiones y un panel de caídas máximas"
+      "small": "Un análisis más a fondo está a un clic: rentabilidad ponderada por tiempo, dividendos, caída desde el máximo.",
+      "alt": "La lista de acciones del perfil de ejemplo con el valor y la rentabilidad de cada posición"
     },
-    "otherInstruments": {
-      "title": "También inmuebles, seguros y préstamos",
-      "text": "Incluye inmuebles, pólizas de seguro y préstamos en tu resumen. Reúne en un mismo sitio sus valores, pagos y fechas importantes.",
+    "projection": {
+      "eyebrow": "Proyección",
+      "title": "Dónde estarás dentro de veinte años",
+      "text": "Moony toma lo que tienes y debes hoy y muestra adónde puede llegar: con las rentabilidades que elijas y lo que apartes cada mes.",
       "bullets": [
-        "Inmuebles: tasaciones, alquileres y gastos",
-        "Seguros: pagos, fechas y documentos",
-        "Préstamos: cuotas y deuda pendiente"
+        "Un rango entre un escenario peor y uno mejor",
+        "Cuánto viene de las aportaciones y cuánto del interés compuesto",
+        "Cuándo terminarás de pagar tus préstamos"
       ],
-      "alt": "Resumen de préstamos con saldos pendientes, tipos de interés y un gráfico de la deuda a lo largo del tiempo"
+      "small": "No es una previsión, es un modelo.",
+      "alt": "Proyección a 20 años del patrimonio neto del perfil de ejemplo con el rango de escenarios"
     }
+  },
+  "more": {
+    "title": "Qué más puedes seguir",
+    "text": "Todo lo que forma parte de tu patrimonio, en una sola vista.",
+    "items": {
+      "realEstate": {
+        "name": "Inmuebles",
+        "line": "Valoraciones, alquiler y gastos.",
+        "datum": "Piso, 62 m² · **334.000 €**"
+      },
+      "loans": {
+        "name": "Préstamos e hipotecas",
+        "line": "Cuadro de amortización, pagos extra y deuda pendiente.",
+        "datum": "Hipoteca · quedan **141.800 €** hasta 2044"
+      },
+      "insurance": {
+        "name": "Seguros",
+        "line": "Pagos, fechas y documentos de tus contratos.",
+        "datum": "Hogar · **214 €** al año"
+      },
+      "crypto": {
+        "name": "Cripto",
+        "line": "Posiciones y su historial.",
+        "datum": "BTC, ETH · **11.380 €**"
+      },
+      "assets": {
+        "name": "Bonos y otros activos",
+        "line": "Cupones y vencimientos.",
+        "datum": "Bono de ahorro · vence en **2029**"
+      },
+      "deadlines": {
+        "name": "Próximas fechas",
+        "line": "Fechas fáciles de pasar por alto, en un solo lugar.",
+        "datum": "Seguro del coche: el plazo de preaviso termina **en 18 días**"
+      }
+    },
+    "foot": "Además, cuentas bancarias, planes de gasto y una lista de seguimiento de acciones."
   },
   "phone": {
     "title": "Moony en tu iPhone.",
-    "text": "La app para iPhone funciona por sí sola, con sus propios datos cifrados. Consulta tu patrimonio neto, importa un extracto desde el menú Compartir y fotografía un contrato, estés donde estés.",
+    "text": "Una app independiente con sus propios datos cifrados. Consulta tu patrimonio neto, importa un extracto desde el menú Compartir y fotografía un contrato, estés donde estés.",
     "bullets": [
       "Patrimonio neto, flujo de caja y presupuestos",
       "Importación de extractos desde el menú Compartir",
@@ -114,87 +142,77 @@
     "cta": "Descárgalo en el App Store",
     "note": "Gratis. Para iPhone con iOS 15 o posterior.",
     "transfer": "¿Ya usas Moony en un ordenador? Restaura una copia de seguridad en el teléfono o mantén ambos al día con la sincronización.",
-    "android": "Android",
-    "soon": "Próximamente",
+    "android": "Estamos preparando una versión para Android.",
     "alt": "El resumen de un perfil de ejemplo en Moony en un iPhone"
   },
-  "tracks": {
-    "title": "¿Qué más puedes seguir?",
+  "open": {
+    "title": "Abierto y tuyo.",
+    "text": "Para quienes quieren saber cómo funcionan las cosas y tenerlas en sus propias manos.",
     "items": {
-      "bank": {
-        "name": "Cuentas bancarias",
-        "line": "Extractos, reglas"
+      "source": {
+        "name": "Código abierto",
+        "line": "Todo el código en GitHub con licencia AGPL-3.0."
       },
-      "cashflow": {
-        "name": "Flujo de caja",
-        "line": "Informe, plan, límites"
+      "folder": {
+        "name": "Datos en una sola carpeta",
+        "line": "Una base de datos cifrada en tu ordenador y la copia de seguridad en un solo archivo."
       },
-      "spendingPlans": {
-        "name": "Planes de gasto",
-        "line": "Vacaciones, reformas, regalos"
+      "mcp": {
+        "name": "Habla con tu agente de IA",
+        "line": "Por MCP con Claude u otro cliente, cuando lo activas."
       },
-      "stocks": {
-        "name": "Acciones y ETF",
-        "line": "Rentabilidad, dividendos, seguimiento"
+      "server": {
+        "name": "Sincronización con tu servidor",
+        "line": "Un servidor de código abierto en casa, en un NAS o en una máquina alquilada."
       },
-      "crypto": {
-        "name": "Cripto",
-        "line": "Posiciones, historial"
+      "imports": {
+        "name": "Importación de extractos",
+        "line": "Exportaciones del banco: CSV, CAMT.053, MT940, OFX/QFX, QIF. Brókeres: XTB, Trading 212, Degiro, IBKR."
       },
-      "realEstate": {
-        "name": "Inmuebles",
-        "line": "Valores, alquileres, gastos"
+      "export": {
+        "name": "Exportación",
+        "line": "Exporta tus datos a un archivo cuando quieras."
       },
-      "assets": {
-        "name": "Bonos y otros activos",
-        "line": "Cupones, vencimientos"
+      "languages": {
+        "name": "10 idiomas",
+        "line": "Modo claro y oscuro."
       },
-      "loans": {
-        "name": "Préstamos",
-        "line": "Amortización, pagos extra"
-      },
-      "insurance": {
-        "name": "Seguros",
-        "line": "Calendario de pagos"
+      "currencies": {
+        "name": "45 monedas",
+        "line": "Totales y gráficos en la moneda principal que elijas."
       }
     },
-    "foot": "10 idiomas · 45 monedas compatibles · Modo claro y oscuro"
+    "code": "Código en GitHub →",
+    "feedback": "Danos tu opinión →"
   },
   "trust": {
     "title": "Tus finanzas siguen siendo tuyas.",
     "cards": {
       "requests": {
         "title": "Sin rastreo",
-        "text": "Sin analítica ni estadísticas de uso. Los precios, los tipos de cambio, los logotipos de empresas y las actualizaciones se consultan por internet, y la sincronización, si la configuras, se comunica con tu propio servidor de sincronización. Los servicios de precios y de logotipos ven los símbolos que sigues, no tus saldos."
+        "text": "Sin analíticas ni estadísticas de uso."
       },
       "disk": {
         "title": "Datos cifrados",
-        "text": "Los registros y los adjuntos están cifrados en tu dispositivo. Los archivos exportados y las copias guardadas no están cifrados, así que guárdalos en un lugar seguro."
+        "text": "Los registros y los archivos adjuntos están cifrados en tu dispositivo."
       },
       "keys": {
         "title": "Copias bajo tu control",
-        "text": "Haz una copia de tus datos en un archivo o expórtalos. Guarda tu clave de recuperación durante la configuración para poder restablecer una contraseña olvidada."
+        "text": "Guarda una copia de seguridad en un archivo; la clave de recuperación te ayuda si pierdes tu contraseña."
       }
     },
-    "link": "Lee los detalles de privacidad →"
-  },
-  "sync": {
-    "title": "Mantén tus dispositivos al día.",
-    "badge": "Experimental",
-    "text": "La sincronización mantiene los mismos datos en tus ordenadores y en tu iPhone. Es opcional y sigue desactivada hasta que la configures. Tus datos se cifran en tu dispositivo antes de salir, y el servidor que los transmite no tiene ninguna clave para leerlos.",
-    "own": {
-      "title": "Tu propio servidor",
-      "text": "La sincronización funciona a través de un pequeño servidor que gestionas tú o alguien de confianza: en casa, en un NAS o en una máquina alquilada. Es de código abierto.",
-      "link": "Servidor de sincronización de Moony en GitHub →"
+    "link": "Lee los detalles de privacidad →",
+    "sync": {
+      "title": "Sincronización entre dispositivos",
+      "badge": "Experimental",
+      "text": "Sincronización cifrada de tus ordenadores y del iPhone mediante un servidor que gestionas tú o alguien de tu confianza. Moony Cloud, un servicio alojado, está en camino.",
+      "link": "Cómo funciona la sincronización →"
     },
-    "cloud": {
-      "title": "Moony Cloud",
-      "badge": "Próximamente",
-      "text": "Un servidor alojado y gestionado por el proyecto, para quienes prefieren no gestionar el suyo."
-    },
-    "note": "La sincronización es nueva y experimental. Sigue haciendo copias de seguridad: la sincronización lleva cada cambio, incluidas las eliminaciones, a tus otros dispositivos.",
-    "seen": "El servidor solo almacena datos cifrados. Quien lo gestiona puede ver cuándo y cuánto sincronizas, pero no el contenido.",
-    "link": "Cómo configurarla →"
+    "assistant": {
+      "title": "Asistente de IA mediante MCP",
+      "text": "Conecta Moony con Claude u otro agente de IA y comenta tus finanzas con él. El cliente procesa los datos, normalmente en la nube de su proveedor.",
+      "link": "Integración con IA →"
+    }
   },
   "assistant": {
     "title": "Conecta un asistente de IA a tus finanzas",
@@ -237,8 +255,7 @@
       "archsArm": "x86_64 y ARM64"
     },
     "all": "Elegir otro sistema →",
-    "intro": "Gratis para macOS, Windows, Linux y iPhone. Sin registro ni periodo de prueba.",
-    "notice": "Es posible que Windows muestre una advertencia de seguridad la primera vez que la abras, porque el instalador aún no está firmado. Lee las notas de instalación antes de descargar."
+    "intro": "Gratis para macOS, Windows, Linux y iPhone. Sin registro ni periodo de prueba."
   },
   "downloadPage": {
     "metaTitle": "Descargar Moony {version} para macOS, Windows y Linux",
@@ -370,6 +387,10 @@
     "eyebrow": "Antes de empezar",
     "title": "Preguntas frecuentes",
     "items": {
+      "sample": {
+        "q": "¿Puedo probar Moony sin introducir mis propios datos?",
+        "a": "Sí. En el primer arranque puede abrir el perfil de ejemplo de una persona ficticia con cuatro años de historial: cuentas, acciones, criptomonedas, un piso con hipoteca y seguros. Sin contraseña y sin configurar nada. Puede cambiar, añadir y borrar lo que quiera. Cuando quiera empezar con sus propios datos, crea su propio perfil; del ejemplo no se traslada nada."
+      },
       "free": {
         "q": "¿Es realmente gratis?",
         "a": "Sí: Moony es de código abierto bajo la licencia AGPL-3.0, sin periodo de prueba y sin cuenta."
@@ -409,6 +430,10 @@
     "text": "No hace falta añadirlo todo de una vez. Incorpora otras cuentas e inversiones cuando quieras.",
     "steps": [
       {
+        "title": "Primero, eche un vistazo",
+        "text": "La aplicación incluye un perfil de ejemplo con cuatro años de historial."
+      },
+      {
         "title": "Crea tu perfil",
         "text": "Elige tu moneda y tu contraseña. Guarda tu clave de recuperación."
       },
@@ -421,33 +446,6 @@
         "text": "Añade más cosas que quieras seguir a medida que avances."
       }
     ]
-  },
-  "about": {
-    "title": "Un proyecto de código abierto independiente",
-    "text": "¿Echas en falta una función o has visto algo que podría funcionar mejor? Participa en la conversación en GitHub y ayuda a mejorar Moony.",
-    "link": "Danos tu opinión →"
-  },
-  "assistantPreview": {
-    "title": "Pregunta a un agente de IA sobre tus finanzas",
-    "text": "Conecta Moony con tu agente de IA mediante MCP. Dale contexto para que haga análisis y sugerencias basados en tu situación.",
-    "examplesTitle": "Por ejemplo, podrías preguntar",
-    "examples": [
-      "¿Qué parte de mi cartera está en mis tres mayores inversiones?",
-      "Estima el valor de mi piso a partir de sus datos en Moony y de los anuncios actuales."
-    ],
-    "marketNote": "Para estimar el valor de un inmueble, el agente necesita además información actual del mercado.",
-    "privacyNote": "La integración está desactivada por defecto. Al activarla, el cliente de IA que elijas obtiene acceso a tus datos, que puede procesar en la nube de su proveedor.",
-    "link": "Cómo configurarla →",
-    "diagram": {
-      "caption": "Conecta las finanzas guardadas en Moony con tu agente de IA mediante MCP y dale contexto para análisis y sugerencias personales.",
-      "dataTitle": "Tus finanzas en Moony",
-      "dataText": "Cuentas, inversiones, inmuebles y deudas.",
-      "agentTitle": "Tu agente de IA",
-      "agentText": "Claude u otro cliente compatible con MCP.",
-      "resultTitle": "Análisis y sugerencias",
-      "resultText": "Basados en tus datos y en tu situación.",
-      "analysis": "Análisis"
-    }
   },
   "help": {
     "metaTitle": "Ayuda · Moony",
@@ -635,5 +633,21 @@
       "title": "¿Sigues sin solución?",
       "text": "Pregunta en [GitHub Discussions (EN)](discussions) o, si se trata de un error, [abre una incidencia (EN)](issues). No pegues nunca saldos ni extractos ahí. Los problemas de seguridad se comunican a través de la [política de seguridad (EN)](security), no en una incidencia pública."
     }
+  },
+  "projectionModel": {
+    "figureLabel": "Modelo de proyección del perfil de ejemplo con un control deslizante para el depósito mensual",
+    "badge": "Datos de ejemplo",
+    "label": "Patrimonio neto en 20 años",
+    "delta": "{gain} frente a hoy · escenarios de {low} a {high}",
+    "axisToday": "Hoy",
+    "legendExpected": "Evolución esperada",
+    "legendBand": "Rango de escenarios ± 2 puntos porcentuales",
+    "legendBase": "Patrimonio neto de hoy + depósitos sin crecimiento",
+    "deposit": "Depósito mensual",
+    "depositNote": "Interés compuesto con depósitos mensuales. En la aplicación se fijan el depósito y la rentabilidad de cada clase de activo.",
+    "contrib": "Depósitos durante 20 años",
+    "contribNote": "{amount} al mes",
+    "growth": "Crecimiento por rendimientos",
+    "growthNote": "interés compuesto"
   }
 }

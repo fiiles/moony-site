@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Moony",
-    "tagline": "Økonomien din, samlet på ett sted.",
+    "tagline": "Hele nettoformuen din. Bare på enhetene dine.",
     "description": "Moony er en gratis app for å holde oversikt over kontoer, investeringer og lån. De økonomiske dataene dine blir værende på dine egne enheter. For macOS, Windows, Linux og iPhone."
   },
   "nav": {
@@ -40,7 +40,7 @@
   },
   "hero": {
     "eyebrow": "Personlig økonomi for datamaskinen og iPhone",
-    "lead": "Hold oversikt over kontoer, investeringer og lån. Moony oppbevarer de økonomiske dataene dine på dine egne enheter.",
+    "lead": "Moony lagrer de økonomiske dataene dine kryptert og bare hos deg. Uten registrering og uten sporing.",
     "ctaDefault": "Last ned",
     "ctaMac": "Last ned for macOS",
     "ctaWin": "Last ned for Windows",
@@ -49,63 +49,91 @@
     "noteStrong": "Gratis og åpen kildekode",
     "noteRest": "Versjon {version}",
     "caption": "Den ekte appen, med eksempeldata",
-    "alt": "Oversikt med nettoformuen, utviklingen over tid og summene for en eksempelprofil",
-    "facts": {
-      "noAccount": "Uten registrering",
-      "local": "Dataene blir hos deg",
-      "offline": "Fungerer uten nett"
-    },
-    "ctaPreview": "Ta en titt inni appen",
-    "ctaPhone": "Også for iPhone"
+    "alt": "Opptak fra appen: Oversikt, Aksjer og Prognose i eksempelprofilen",
+    "ctaPhone": "Også for iPhone",
+    "sampleBadge": "Eksempel",
+    "sampleStrong": "Den åpnes med en eksempelprofil.",
+    "sampleRest": "Uten registrering og uten passord, med fire års historikk. Du oppretter din egen profil når du er klar."
   },
   "features": {
-    "overview": {
-      "title": "Se hvor du står.",
-      "text": "Kontosaldoer, investeringer og gjelden du fortsatt har. Én oversikt, bygget rundt det du vil følge med på.",
+    "money": {
+      "eyebrow": "Kontantstrøm",
+      "title": "Hvor pengene går",
+      "text": "Slipp et helt års kontoutskrifter inn i Moony og se rett etter importen hvor pengene tok veien: per måned og per kategori.",
       "bullets": [
-        "Eiendeler og gjeld samlet",
-        "Inntekter og utgifter i sammenheng",
-        "Investeringer over tid"
+        "Importer eksporten fra banken din: CSV, CAMT.053, MT940, OFX/QFX og QIF",
+        "Betalinger sorteres i kategorier etter regler du kan endre",
+        "Doble betalinger hoppes over, og en import kan angres",
+        "Grenser og utgiftsplaner for ferie eller gaver"
       ],
-      "alt": "Summene for eiendeler, gjeld og ledige midler i en eksempelprofil, med kommende frister og påminnelser"
+      "small": "Moony kobler seg ikke til banken din: du importerer en fil du laster ned derfra.",
+      "alt": "Kontantstrøm for eksempelprofilen: inntekter og utgifter per måned og utgifter per kategori"
     },
-    "import": {
-      "title": "Begynn med en kontoutskrift.",
-      "text": "Importer en kontoutskrift for å se hvor pengene går og hvor mye som er igjen. Sorter transaksjoner i kategorier og lag regler for neste gang.",
+    "stocks": {
+      "eyebrow": "Aksjer",
+      "title": "Hvordan det går med aksjene dine",
+      "text": "Hver posisjon med nåværende kurs, verdi og avkastning. Aksjer, ETF-er og krypto, med innskuddene dine holdt adskilt fra avkastningen.",
       "bullets": [
-        "Inntekter og utgifter, måned for måned",
-        "Dupliserte transaksjoner hoppes over",
-        "Angre en import om du trenger det"
-      ],
-      "alt": "Bankkontoside med saldoen, et 12-måneders diagram over inngående og utgående penger og begynnelsen av transaksjonslisten",
-      "formatsTitle": "Støttede formater",
-      "formats": "CSV med kolonnegjenkjenning, CAMT.053, MT940, OFX/QFX og QIF. Direkte bankforbindelser er ikke tilgjengelige ennå."
-    },
-    "investments": {
-      "title": "Følg investeringene dine over tid.",
-      "text": "Se hva du har satt inn og hva investeringene dine har gitt. Følg aksjer, ETF-er og krypto, og hold øye med porteføljens verdi.",
-      "bullets": [
-        "Avkastning og mottatt utbytte",
-        "En rapport over salgene dine med resultatet av hvert enkelt",
         "Oppdaterte aksje- og kryptokurser",
+        "Mottatt utbytte og resultatet av hvert salg",
         "Import fra XTB, Trading 212, Degiro og IBKR"
       ],
-      "alt": "Aksjeanalyse med tidsvektet og pengevektet avkastning, et avkastningsdiagram fordelt på region og et panel for største fall"
+      "small": "En dypere analyse er ett klikk unna: tidsvektet avkastning, utbytte, fall fra toppen.",
+      "alt": "Aksjelisten i eksempelprofilen med verdi og avkastning for hver posisjon"
     },
-    "otherInstruments": {
-      "title": "Også eiendom, forsikringer og lån",
-      "text": "Ta eiendom, forsikringer og lån med i oversikten. Hold verdier, betalinger og viktige datoer samlet.",
+    "projection": {
+      "eyebrow": "Prognose",
+      "title": "Hvor du er om tjue år",
+      "text": "Moony tar det du eier og skylder i dag og viser hvor det kan ende: med avkastningen du velger og det du setter av hver måned.",
       "bullets": [
-        "Eiendom: verdsettelser, leie og kostnader",
-        "Forsikringer: betalinger, datoer og dokumenter",
-        "Lån: avdrag og restgjeld"
+        "Et spenn mellom et dårligere og et bedre scenario",
+        "Hvor mye som kommer fra innskudd og hvor mye fra rentes rente",
+        "Når lånene dine er nedbetalt"
       ],
-      "alt": "Lånoversikt med restgjeld, renter og et diagram over gjelden over tid"
+      "small": "Det er ikke en prognose, det er en modell.",
+      "alt": "Nettoformuen i eksempelprofilen fremskrevet over 20 år med scenariospennet"
     }
+  },
+  "more": {
+    "title": "Hva annet du kan følge",
+    "text": "Alt som hører til det du eier, i én oversikt.",
+    "items": {
+      "realEstate": {
+        "name": "Eiendom",
+        "line": "Verdivurderinger, leie og kostnader.",
+        "datum": "Leilighet, 62 m² · **334 000 €**"
+      },
+      "loans": {
+        "name": "Lån og boliglån",
+        "line": "Nedbetalingsplan, ekstra avdrag, gjenstående gjeld.",
+        "datum": "Boliglån · **141 800 €** igjen til 2044"
+      },
+      "insurance": {
+        "name": "Forsikringer",
+        "line": "Betalinger, frister og dokumenter for avtalene dine.",
+        "datum": "Innbo · **214 €** i året"
+      },
+      "crypto": {
+        "name": "Krypto",
+        "line": "Beholdning og historikken til den.",
+        "datum": "BTC, ETH · **11 380 €**"
+      },
+      "assets": {
+        "name": "Obligasjoner og andre eiendeler",
+        "line": "Kuponger og forfall.",
+        "datum": "Spareobligasjon · forfaller **2029**"
+      },
+      "deadlines": {
+        "name": "Det som kommer",
+        "line": "Frister som lett overses, samlet på ett sted.",
+        "datum": "Bilforsikring: oppsigelsesfristen utløper **om 18 dager**"
+      }
+    },
+    "foot": "I tillegg bankkontoer, utgiftsplaner og en overvåkingsliste for aksjer."
   },
   "phone": {
     "title": "Moony på iPhone.",
-    "text": "iPhone-appen fungerer på egen hånd, med egne krypterte data. Sjekk nettoformuen din, importer en kontoutskrift fra delingsarket og ta bilde av en avtale, uansett hvor du er.",
+    "text": "En selvstendig app med egne krypterte data. Sjekk nettoformuen din, importer en kontoutskrift fra delingsarket og ta bilde av en avtale, uansett hvor du er.",
     "bullets": [
       "Nettoformue, kontantstrøm og budsjetter",
       "Import av kontoutskrifter fra delingsarket",
@@ -114,87 +142,77 @@
     "cta": "Last ned fra App Store",
     "note": "Gratis. For iPhone med iOS 15 eller nyere.",
     "transfer": "Bruker du allerede Moony på en datamaskin? Gjenopprett en sikkerhetskopi på telefonen, eller hold begge i takt med synkronisering.",
-    "android": "Android",
-    "soon": "Kommer snart",
+    "android": "En Android-versjon er på vei.",
     "alt": "Oversikten for en eksempelprofil i Moony på en iPhone"
   },
-  "tracks": {
-    "title": "Hva mer kan du følge?",
+  "open": {
+    "title": "Åpent, og ditt.",
+    "text": "For deg som vil vite hvordan ting fungerer og ha dem i egne hender.",
     "items": {
-      "bank": {
-        "name": "Bankkontoer",
-        "line": "Kontoutskrifter, regler"
+      "source": {
+        "name": "Åpen kildekode",
+        "line": "All koden på GitHub under AGPL-3.0-lisensen."
       },
-      "cashflow": {
-        "name": "Kontantstrøm",
-        "line": "Rapport, plan, grenser"
+      "folder": {
+        "name": "Data i én mappe",
+        "line": "En kryptert database på datamaskinen din, sikkerhetskopi i én fil."
       },
-      "spendingPlans": {
-        "name": "Utgiftsplaner",
-        "line": "Ferier, oppussing, gaver"
+      "mcp": {
+        "name": "Snakker med AI-agenten din",
+        "line": "Gjennom MCP med Claude eller en annen klient, når du slår det på."
       },
-      "stocks": {
-        "name": "Aksjer og ETF-er",
-        "line": "Avkastning, utbytte, følgeliste"
+      "server": {
+        "name": "Synkronisering via din egen server",
+        "line": "En server med åpen kildekode hjemme, på en NAS eller på en leid maskin."
       },
-      "crypto": {
-        "name": "Krypto",
-        "line": "Beholdning, historikk"
+      "imports": {
+        "name": "Import av kontoutskrifter",
+        "line": "Bankeksporter: CSV, CAMT.053, MT940, OFX/QFX, QIF. Meglere: XTB, Trading 212, Degiro, IBKR."
       },
-      "realEstate": {
-        "name": "Eiendom",
-        "line": "Verdier, leie, kostnader"
+      "export": {
+        "name": "Eksport",
+        "line": "Eksporter dataene dine til en fil når som helst."
       },
-      "assets": {
-        "name": "Obligasjoner og andre eiendeler",
-        "line": "Kuponger, forfall"
+      "languages": {
+        "name": "10 språk",
+        "line": "Lys og mørk modus."
       },
-      "loans": {
-        "name": "Lån",
-        "line": "Nedbetalingsplaner, ekstra avdrag"
-      },
-      "insurance": {
-        "name": "Forsikringer",
-        "line": "Betalingskalender"
+      "currencies": {
+        "name": "45 valutaer",
+        "line": "Summer og diagrammer i hovedvalutaen du velger."
       }
     },
-    "foot": "10 språk · 45 støttede valutaer · Lys og mørk modus"
+    "code": "Kode på GitHub →",
+    "feedback": "Del tilbakemeldingen din →"
   },
   "trust": {
     "title": "Økonomien din forblir din.",
     "cards": {
       "requests": {
         "title": "Ingen sporing",
-        "text": "Ingen analyseverktøy eller bruksstatistikk. Kurser, valutakurser, selskapslogoer og oppdateringer sjekkes på nett, og synkronisering, hvis du setter den opp, snakker med din egen synkroniseringsserver. Kurs- og logotjenestene ser symbolene du følger, ikke saldoene dine."
+        "text": "Ingen analyse eller bruksstatistikk."
       },
       "disk": {
         "title": "Kryptert data",
-        "text": "Poster og vedlegg er kryptert på enheten din. Eksporterte filer og lagrede kopier er ikke kryptert, så oppbevar dem et trygt sted."
+        "text": "Poster og vedlegg er kryptert på enheten din."
       },
       "keys": {
         "title": "Sikkerhetskopier du styrer selv",
-        "text": "Sikkerhetskopier dataene til en fil eller eksporter dem. Lagre gjenopprettingsnøkkelen under oppsettet, så du kan tilbakestille et glemt passord."
+        "text": "Lagre en sikkerhetskopi i en fil; gjenopprettingsnøkkelen hjelper hvis du mister passordet."
       }
     },
-    "link": "Les om personvernet i detalj →"
-  },
-  "sync": {
-    "title": "Hold enhetene dine i takt.",
-    "badge": "Eksperimentell",
-    "text": "Synkronisering holder de samme dataene på datamaskinene og iPhonen din. Den er valgfri og forblir av til du setter den opp. Dataene dine krypteres på enheten din før de sendes, og serveren som sender dem videre, har ingen nøkkel til å lese dem.",
-    "own": {
-      "title": "Din egen server",
-      "text": "Synkroniseringen går via en liten server som du, eller noen du stoler på, driver: hjemme, på en NAS eller på en leid maskin. Den er åpen kildekode.",
-      "link": "Moonys synkroniseringsserver på GitHub →"
+    "link": "Les om personvernet i detalj →",
+    "sync": {
+      "title": "Synkronisering mellom enheter",
+      "badge": "Eksperimentell",
+      "text": "Kryptert synkronisering av datamaskinene og iPhonen din gjennom en server som du eller noen du stoler på driver. En vertsbasert Moony Cloud er på vei.",
+      "link": "Slik fungerer synkroniseringen →"
     },
-    "cloud": {
-      "title": "Moony Cloud",
-      "badge": "Kommer snart",
-      "text": "En vertsbasert server drevet av prosjektet, for dem som helst ikke vil drive sin egen."
-    },
-    "note": "Synkronisering er ny og eksperimentell. Fortsett å ta sikkerhetskopier: synkroniseringen sender alle endringer, også slettinger, videre til de andre enhetene dine.",
-    "seen": "Serveren lagrer bare krypterte data. Den som driver den, kan se når og hvor mye du synkroniserer, men ikke hva.",
-    "link": "Slik setter du den opp →"
+    "assistant": {
+      "title": "AI-assistent gjennom MCP",
+      "text": "Koble Moony til Claude eller en annen AI-agent og snakk gjennom økonomien din med den. Klienten behandler dataene, vanligvis i leverandørens sky.",
+      "link": "AI-integrasjon →"
+    }
   },
   "assistant": {
     "title": "Koble en AI-assistent til økonomien din",
@@ -237,8 +255,7 @@
       "archsArm": "x86_64 og ARM64"
     },
     "all": "Velg et annet system →",
-    "intro": "Gratis for macOS, Windows, Linux og iPhone. Ingen registrering og ingen prøveperiode.",
-    "notice": "Windows kan vise en sikkerhetsadvarsel ved første start fordi installasjonsprogrammet ennå ikke er signert. Les installasjonsmerknadene før du laster ned."
+    "intro": "Gratis for macOS, Windows, Linux og iPhone. Ingen registrering og ingen prøveperiode."
   },
   "downloadPage": {
     "metaTitle": "Last ned Moony {version} for macOS, Windows og Linux",
@@ -370,6 +387,10 @@
     "eyebrow": "Før du begynner",
     "title": "Vanlige spørsmål",
     "items": {
+      "sample": {
+        "q": "Kan jeg prøve Moony uten å legge inn egne data?",
+        "a": "Ja. Ved første oppstart kan du åpne eksempelprofilen til en oppdiktet person med fire års historikk: kontoer, aksjer, krypto, en leilighet med boliglån og forsikringer. Uten passord og uten oppsett. Du kan endre, legge til og slette hva som helst i den. Når du vil begynne med dine egne data, oppretter du en egen profil; ingenting fra eksempelet blir med over."
+      },
       "free": {
         "q": "Er det virkelig gratis?",
         "a": "Ja: Moony har åpen kildekode under AGPL-3.0-lisensen, uten prøveperiode og uten konto."
@@ -409,6 +430,10 @@
     "text": "Du trenger ikke legge inn alt på en gang. Ta med andre kontoer og investeringer når du er klar.",
     "steps": [
       {
+        "title": "Se deg rundt først",
+        "text": "En eksempelprofil med fire års historikk følger med appen."
+      },
+      {
         "title": "Opprett profilen din",
         "text": "Velg valuta og passord. Lagre gjenopprettingsnøkkelen."
       },
@@ -421,33 +446,6 @@
         "text": "Legg til mer av det du vil følge, etter hvert."
       }
     ]
-  },
-  "about": {
-    "title": "Et uavhengig prosjekt med åpen kildekode",
-    "text": "Savner du en funksjon, eller har du funnet noe som kunne fungert bedre? Bli med i samtalen på GitHub og hjelp til å gjøre Moony bedre.",
-    "link": "Del tilbakemeldingen din →"
-  },
-  "assistantPreview": {
-    "title": "Spør en AI-agent om økonomien din",
-    "text": "Koble Moony til AI-agenten din gjennom MCP. Gi den bakgrunn for analyser og forslag som bygger på situasjonen din.",
-    "examplesTitle": "Du kan for eksempel spørre",
-    "examples": [
-      "Hvor stor andel av porteføljen min ligger i de tre største investeringene mine?",
-      "Anslå verdien av leiligheten min ut fra opplysningene i Moony og gjeldende annonser."
-    ],
-    "marketNote": "For et verdianslag på eiendom trenger agenten også aktuell markedsinformasjon.",
-    "privacyNote": "Integrasjonen er av som standard. Når du slår den på, får AI-klienten du velger tilgang til dataene dine, og den kan behandle dem i leverandørens sky.",
-    "link": "Slik setter du den opp →",
-    "diagram": {
-      "caption": "Koble økonomien som er lagret i Moony, til AI-agenten din gjennom MCP, så den får bakgrunn for personlige analyser og forslag.",
-      "dataTitle": "Økonomien din i Moony",
-      "dataText": "Kontoer, investeringer, eiendom og gjeld.",
-      "agentTitle": "AI-agenten din",
-      "agentText": "Claude eller en annen klient som støtter MCP.",
-      "resultTitle": "Analyser og forslag",
-      "resultText": "Basert på dataene og situasjonen din.",
-      "analysis": "Analyse"
-    }
   },
   "help": {
     "metaTitle": "Hjelp · Moony",
@@ -635,5 +633,21 @@
       "title": "Står du fortsatt fast?",
       "text": "Spør i [GitHub Discussions (EN)](discussions) eller, for en feil, [opprett en sak (EN)](issues). Lim aldri inn saldoer eller kontoutskrifter der. Sikkerhetsproblemer går gjennom [sikkerhetspolicyen (EN)](security), ikke en offentlig sak."
     }
+  },
+  "projectionModel": {
+    "figureLabel": "Projeksjonsmodell for eksempelprofilen med glidebryter for månedlig innskudd",
+    "badge": "Eksempeldata",
+    "label": "Nettoformue om 20 år",
+    "delta": "{gain} sammenlignet med i dag · scenarier {low} til {high}",
+    "axisToday": "I dag",
+    "legendExpected": "Forventet utvikling",
+    "legendBand": "Spenn mellom scenarier ± 2 prosentpoeng",
+    "legendBase": "Dagens nettoformue + innskudd uten vekst",
+    "deposit": "Månedlig innskudd",
+    "depositNote": "Rentes rente med månedlige innskudd. I appen setter du innskudd og avkastning for hver aktivaklasse.",
+    "contrib": "Innskudd over 20 år",
+    "contribNote": "{amount} i måneden",
+    "growth": "Vekst fra avkastning",
+    "growthNote": "rentes rente"
   }
 }

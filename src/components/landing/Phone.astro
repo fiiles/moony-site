@@ -24,7 +24,7 @@ const hasPicture = existsSync(join(process.cwd(), 'public', 'screenshots', 'phon
       </div>
       <p class="cta-note">{t(locale, 'phone.note')}</p>
       <p class="phone__transfer">{t(locale, 'phone.transfer')}</p>
-      <p class="phone__android"><b>{t(locale, 'phone.android')}</b> <span class="badge">{t(locale, 'phone.soon')}</span></p>
+      <p class="phone__android">{t(locale, 'phone.android')}</p>
     </div>
     {hasPicture && <figure class="shot phone__media"><Shot locale={locale} name="phone-overview" alt={t(locale, 'phone.alt')} /></figure>}
   </div>

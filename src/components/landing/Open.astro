@@ -1,0 +1,39 @@
+---
+import LanguageLink from '../LanguageLink.astro';
+import { t, type Locale } from '../../i18n';
+import { repoUrl } from '../../config';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const items = [
+  { id: 'source', icon: 'i-code' },
+  { id: 'folder', icon: 'i-folder' },
+  { id: 'mcp', icon: 'i-grid' },
+  { id: 'server', icon: 'i-server' },
+  { id: 'imports', icon: 'i-download' },
+  { id: 'export', icon: 'i-upload' },
+  { id: 'languages', icon: 'i-globe' },
+  { id: 'currencies', icon: 'i-coin' },
+];
+---
+<section class="block open-band" id="open">
+  <div class="wrap">
+    <div class="block-head">
+      <h2 class="title">{t(locale, 'open.title')}</h2>
+      <p>{t(locale, 'open.text')}</p>
+    </div>
+    <ul class="open-list">
+      {items.map((i) => (
+        <li class="open-item">
+          <span class="logo logo--soft" aria-hidden="true"><svg class="ic"><use href={`#${i.icon}`}/></svg></span>
+          <div><b>{t(locale, `open.items.${i.id}.name`)}</b><small>{t(locale, `open.items.${i.id}.line`)}</small></div>
+        </li>
+      ))}
+    </ul>
+    <div class="open-foot">
+      <LanguageLink locale={locale} href={repoUrl} hreflang="en">{t(locale, 'open.code')}</LanguageLink>
+      <LanguageLink locale={locale} href={`${repoUrl}/discussions`} hreflang="en">{t(locale, 'open.feedback')}</LanguageLink>
+    </div>
+  </div>
+</section>

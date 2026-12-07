@@ -106,7 +106,7 @@ test('a good site passes every check and robots.txt gets the configured sitemap'
   try {
     const r = run(s);
     assert.equal(r.status, 0, r.out);
-    assert.equal((r.out.match(/^PASS /gm) ?? []).length, 15, r.out);
+    assert.equal((r.out.match(/^PASS /gm) ?? []).length, 16, r.out);
     assert.match(readFileSync(join(s.dist, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/example\.test\/sitemap-index\.xml$/m);
   } finally {
     rmSync(s.root, { recursive: true, force: true });
@@ -519,4 +519,66 @@ test('cloudflare-files fires on a _redirects line without a destination or with 
   const rewrite = (content) => (s) => { s.put('_redirects', content); writeFileSync(join(s.publicDir, '_redirects'), content); };
   assertFires('cloudflare-files', rewrite('/only-a-source\n'));
   assertFires('cloudflare-files', rewrite('/a /b moved\n'));
+});
+
+// ---- media (the hero recording)
+
+/** A JPEG header jpegSize can read (see scripts/media-files.test.mjs). */
+const tinyJpeg = (width, height) => Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0xff, 0xc0, 0x00, 0x11, 0x08, height >> 8, height & 255, width >> 8, width & 255, 0x03, 0x01, 0x22, 0x00, 0x02, 0x11, 0x01, 0x03, 0x11, 0x01, 0xff, 0xd9]);
+const MOTION = '(prefers-reduced-motion: no-preference)';
+const heroTag = (base, { type = 'image/avif', media = MOTION, size = 'width="8" height="6"', src = `${base}video/hero-loop-en.avif`, poster = `${base}video/hero-loop-en-poster.jpg`, alt = 'Recording' } = {}) =>
+  `<picture><source type="${type}" media="${media}" srcset="${src}"><img src="${poster}" ${size} alt="${alt}"></picture>`;
+
+/** The home page with a recording; every part can be swapped for a broken one. */
+function withVideo(s, { body = `<h1>Home</h1>${heroTag(s.base)}`, video = 'v'.repeat(1024), poster = tinyJpeg(8, 6) } = {}) {
+  s.put('video/hero-loop-en.avif', video);
+  s.put('video/hero-loop-en-poster.jpg', poster);
+  s.put('index.html', page({ base: s.base, body }));
+}
+
+test('media passes a well-formed recording and counts it', () => {
+  for (const base of ['/', '/preview/']) {
+    const s = site(base);
+    try {
+      withVideo(s);
+      const r = run(s);
+      assert.equal(r.status, 0, r.out);
+      assert.match(r.out, /PASS media: 1 animation/, r.out);
+    } finally { rmSync(s.root, { recursive: true, force: true }); }
+  }
+});
+
+test('media fires on a source without the AVIF type or the reduced-motion media query', () => {
+  assertFires('media', (s) => withVideo(s, { body: `<h1>Home</h1>${heroTag(s.base, { type: 'video/mp4' })}` }));
+  assertFires('media', (s) => withVideo(s, { body: `<h1>Home</h1>${heroTag(s.base, { media: 'all' })}` }));
+});
+
+test('media fires on a <video>', () => {
+  assertFires('media', (s) => withVideo(s, { body: `<h1>Home</h1>${heroTag(s.base)}<video src="${s.base}video/hero-loop-en.avif"></video>` }));
+});
+
+test('media fires when width and height are missing or differ from the poster, or the alt text is missing', () => {
+  assertFires('media', (s) => withVideo(s, { body: `<h1>Home</h1>${heroTag(s.base, { size: '' })}` }));
+  assertFires('media', (s) => withVideo(s, { body: `<h1>Home</h1>${heroTag(s.base, { size: 'width="10" height="6"' })}` }));
+  assertFires('media', (s) => withVideo(s, { body: `<h1>Home</h1>${heroTag(s.base, { alt: '' })}` }));
+});
+
+test('media fires on a recording over 3 MB and on a poster over 300 KB, and names the file', () => {
+  assertFires('media', (s) => withVideo(s, { video: 'v'.repeat(3 * 1024 * 1024 + 1) }));
+  assertFires('media', (s) => withVideo(s, { poster: Buffer.concat([tinyJpeg(8, 6), Buffer.alloc(300 * 1024)]) }));
+});
+
+test('external-requests fires on a recording or a poster from another host', () => {
+  assertFires('external-requests', (s) => withVideo(s, { body: `<h1>Home</h1>${heroTag(s.base, { src: 'https://cdn.example.org/a.avif' })}` }));
+  assertFires('external-requests', (s) => withVideo(s, { body: `<h1>Home</h1>${heroTag(s.base, { poster: 'https://cdn.example.org/a.jpg' })}` }));
+});
+
+test('size-budget leaves the video folder out, like screenshots', () => {
+  const s = site();
+  try {
+    withVideo(s, { video: 'v'.repeat(2900 * 1024) });
+    s.put('video/notes.js', '/* ' + 'x'.repeat(200 * 1024) + ' */');
+    const r = run(s);
+    assert.equal(r.status, 0, r.out);
+  } finally { rmSync(s.root, { recursive: true, force: true }); }
 });

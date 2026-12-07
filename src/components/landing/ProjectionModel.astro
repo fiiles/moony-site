@@ -1,0 +1,43 @@
+---
+import Shot from './Shot.astro';
+import model from '../../data/projection-model.json';
+import { localeInfo, t, type Locale } from '../../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const p = (k: string) => t(locale, `projectionModel.${k}`);
+const year = Number(model.asOf.slice(0, 4));
+const axis = [p('axisToday'), ...[5, 10, 15, 20].map((n) => String(year + n))];
+---
+<figure class="shot feature__media projection-figure" aria-label={p('figureLabel')}>
+  <div class="crop" data-projection hidden
+    data-start={model.netWorth} data-target={model.netWorth20} data-years={model.years} data-band={model.band}
+    data-currency={model.currency} data-locale={localeInfo(locale).intl}
+    data-delta={p('delta')} data-per-month={p('contribNote')}>
+    <div class="c-top"><b>{t(locale, 'features.projection.eyebrow')}</b><span class="badge badge--outline">{p('badge')}</span></div>
+    <div class="c-card c-hero">
+      <div class="c-label">{p('label')}</div>
+      <output class="c-value" data-role="value" for="projection-deposit"></output>
+      <div class="c-delta gain" data-role="delta"></div>
+      <div class="c-chart" data-role="box">
+        <svg data-role="svg" aria-hidden="true">
+          <path class="c-grid" data-role="grid" /><path class="c-band" data-role="band" /><path class="c-base" data-role="base" />
+          <path class="c-mid" data-role="mid" /><circle class="c-end" r="4.5" data-role="end" />
+          {[0, 1, 2, 3, 4].map(() => <text class="c-tick" data-role="tick"></text>)}
+        </svg>
+      </div>
+      <div class="c-axis">{axis.map((a) => <span>{a}</span>)}</div>
+      <div class="c-legend"><span><i class="sw"></i>{p('legendExpected')}</span><span><i class="sw sw--band"></i>{p('legendBand')}</span><span><i class="sw sw--dash"></i>{p('legendBase')}</span></div>
+    </div>
+    <div class="c-control">
+      <label for="projection-deposit">{p('deposit')}</label>
+      <input type="range" id="projection-deposit" min="0" max={model.depositMax} step={model.depositStep} value={model.deposit} data-role="deposit" />
+      <output for="projection-deposit" data-role="out"></output>
+      <small>{p('depositNote')}</small>
+    </div>
+    <div class="c-stats c-stats--2">
+      <div class="c-stat"><small>{p('contrib')}</small><b data-role="contrib"></b><i data-role="contribNote"></i></div>
+      <div class="c-stat"><small>{p('growth')}</small><b data-role="growth"></b><i>{p('growthNote')}</i></div>
+    </div>
+  </div>
+  <div data-projection-fallback><Shot locale={locale} name="projection" alt={t(locale, 'features.projection.alt')} /></div>
+</figure>
