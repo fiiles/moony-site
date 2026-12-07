@@ -146,9 +146,7 @@ p { margin: 0; }
 .hero-preview { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; }
 .hero-visual .frame-caption { font-size: 12px; }
 /* The recording; under reduced motion its poster is shown instead (js/motion.js also keeps the video from starting). */
-.hero-video video, .hero-video img { display: block; width: 100%; height: auto; background: var(--paper); }
-.hero-video img { display: none; }
-@media (prefers-reduced-motion: reduce) { .hero-video video { display: none; } .hero-video img { display: block; } }
+.hero-video img { display: block; width: 100%; height: auto; background: var(--paper); }
 
 
 

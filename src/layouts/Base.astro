@@ -18,11 +18,9 @@ interface Props {
   noindex?: boolean;
   /** The page exists in English only: no hreflang or og:locale:alternate for other languages, and the language switch leads to their home pages. */
   englishOnly?: boolean;
-  /** The page shows the hero recording: load js/motion.js (blocking, before the stylesheets), which holds it on its poster under reduced motion. */
-  motionGuard?: boolean;
 }
 
-const { locale, title, description, path, ogImage, jsonLd, noindex = false, englishOnly = false, motionGuard = false } = Astro.props;
+const { locale, title, description, path, ogImage, jsonLd, noindex = false, englishOnly = false } = Astro.props;
 
 const site = siteUrl(Astro.site);
 const absolute = (p: string) => new URL(p, site).toString();
@@ -48,7 +46,6 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : un
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {/* A classic blocking script, ahead of every stylesheet, so a redirect happens before first paint. */}
     <script is:inline src={asset('js/lang.js')} data-locales={otherLocales} data-default={defaultLocale} data-base={base()} data-auto={autoLanguage ? '' : undefined}></script>
-    {motionGuard && <script is:inline src={asset('js/motion.js')}></script>}
     <meta name="color-scheme" content="light" />
     <title>{title}</title>
     <meta name="description" content={description} />
