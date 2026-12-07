@@ -298,56 +298,63 @@ check('local-assets', () => {
   return { problems, summary: 'every stylesheet, script, image, font and icon a page references exists' };
 });
 
-/** Per-file caps for the hero recording in video/: the spec's "about 1.5 MB" with room, and a poster that is a picture, not a second recording. */
+/** Per-file caps for the hero recording in video/: the spec's "about 1.5 MB" with room, and a poster that is a picture, not a second video. */
 const VIDEO_FILE_MAX = 3 * 1024 * 1024;
 const POSTER_FILE_MAX = 300 * 1024;
-const MOTION_OK = '(prefers-reduced-motion: no-preference)';
 
 check('media', () => {
-  // The hero recording is an animated AVIF inside a <picture>, so every browser plays it as an animation: no play button,
-  // not even where a power-saving mode blocks video autoplay. Its <source> carries media="(prefers-reduced-motion:
-  // no-preference)", so a visitor who asks for reduced motion gets the JPEG poster in the <img>, which is sized by that
-  // poster so the page does not shift. A <video> is not allowed. Where the files come from is external-requests' job;
-  // that they exist, local-assets'.
+  // The hero recording: muted, looping, inline, started by the autoplay attribute, held on its poster by js/motion.js
+  // (a classic script that runs before the video can start) when the visitor asks for reduced motion, and sized by its
+  // poster so the page does not shift. data-fallback names its animated AVIF twin in video/, which js/motion.js swaps in
+  // where the browser refuses autoplay, so no play button shows. Where the files come from is external-requests' job; that they exist, local-assets'.
   const problems = [];
-  const prefix = `${basePath}video/`;
-  let animations = 0;
+  const guard = `${basePath}js/motion.js`;
+  let videos = 0;
   for (const p of pages) {
-    if (p.tags.some((t) => t.name === 'video')) problems.push(`${p.rel}: has a <video>; the hero recording is an animated AVIF in a <picture>`);
-    for (const t of p.tags) {
-      if (t.name !== 'source' || !(t.attrs.srcset ?? '').startsWith(prefix)) continue;
-      if (t.attrs.type !== 'image/avif') problems.push(`${p.rel}: <source srcset="${t.attrs.srcset}"> has type="${t.attrs.type ?? ''}", expected "image/avif"`);
-      if (t.attrs.media !== MOTION_OK) problems.push(`${p.rel}: <source srcset="${t.attrs.srcset}"> has media="${t.attrs.media ?? ''}", expected "${MOTION_OK}"`);
+    const list = p.tags.filter((t) => t.name === 'video');
+    if (list.length === 0) continue;
+    const order = [...p.raw.matchAll(/<(script|video)\b([^>]*)>/gi)].map((m) => ({ name: m[1].toLowerCase(), attrs: parseAttrs(m[2]) }));
+    const isGuard = (t) => t.name === 'script' && t.attrs.src === guard;
+    const guards = order.filter(isGuard);
+    if (guards.length !== 1) problems.push(`${p.rel}: ${guards.length} <script src="${guard}"> tags, expected 1 on a page with a video`);
+    else {
+      if (order.findIndex(isGuard) > order.findIndex((t) => t.name === 'video')) problems.push(`${p.rel}: js/motion.js is loaded after the video`);
+      for (const bad of ['defer', 'async']) if (bad in guards[0].attrs) problems.push(`${p.rel}: js/motion.js has ${bad}, it must run before the video can start`);
+      if (guards[0].attrs.type !== undefined) problems.push(`${p.rel}: js/motion.js has type="${guards[0].attrs.type}", it must be a classic script`);
     }
-    for (const m of p.raw.matchAll(/<picture\b[^>]*>([\s\S]*?)<\/picture\s*>/gi)) {
-      const inner = [...m[1].matchAll(/<(source|img)\b([^>]*)>/gi)].map((x) => ({ name: x[1].toLowerCase(), attrs: parseAttrs(x[2]) }));
-      if (!inner.some((t) => t.name === 'source' && (t.attrs.srcset ?? '').startsWith(prefix))) continue;
-      animations++;
-      const img = inner.find((t) => t.name === 'img');
-      if (!img) { problems.push(`${p.rel}: the hero <picture> has no <img> poster`); continue; }
-      const width = Number(img.attrs.width);
-      const height = Number(img.attrs.height);
+    for (const { attrs } of list) {
+      videos++;
+      for (const flag of ['autoplay', 'muted', 'loop', 'playsinline', 'data-motion']) if (!(flag in attrs)) problems.push(`${p.rel}: <video> lacks ${flag}`);
+      if (attrs.preload !== 'metadata') problems.push(`${p.rel}: <video> has preload="${attrs.preload ?? ''}", expected "metadata"`);
+      if (!attrs.src) problems.push(`${p.rel}: <video> has no src`);
+      const fallback = attrs['data-fallback'] ?? '';
+      if (!fallback.startsWith(`${basePath}video/`) || !/\.avif$/i.test(fallback)) problems.push(`${p.rel}: <video> has data-fallback="${fallback}", expected an animated .avif in ${basePath}video/`);
+      else {
+        const twin = resolveLocal(fallback, p.rel);
+        if (!twin.file || !existsSync(join(dist, twin.file))) problems.push(`${p.rel}: <video> data-fallback ${fallback} does not exist`);
+      }
+      const width = Number(attrs.width);
+      const height = Number(attrs.height);
       const sized = Number.isInteger(width) && Number.isInteger(height) && width > 0 && height > 0;
-      if (!sized) problems.push(`${p.rel}: the hero <img> needs width and height`);
-      if (!img.attrs.alt) problems.push(`${p.rel}: the hero <img> has no alt text`);
-      if (!/\.jpe?g$/i.test(img.attrs.src ?? '')) { problems.push(`${p.rel}: the hero <img> src "${img.attrs.src ?? ''}" is not a JPEG poster`); continue; }
-      const poster = resolveLocal(img.attrs.src, p.rel);
+      if (!sized) problems.push(`${p.rel}: <video> needs width and height`);
+      if (!attrs.poster) { problems.push(`${p.rel}: <video> has no poster`); continue; }
+      const poster = resolveLocal(attrs.poster, p.rel);
       if (!poster.file || !sized) continue; // a missing poster is local-assets' finding, a foreign one external-requests'
       let size;
       try { size = jpegSize(readFileSync(join(dist, poster.file))); } catch (error) { problems.push(`${p.rel}: poster ${poster.file}: ${error.message}`); continue; }
-      if (size.width !== width || size.height !== height) problems.push(`${p.rel}: the hero <img> says ${width} × ${height}, its poster ${poster.file} is ${size.width} × ${size.height}`);
+      if (size.width !== width || size.height !== height) problems.push(`${p.rel}: <video> says ${width} × ${height}, its poster ${poster.file} is ${size.width} × ${size.height}`);
     }
   }
   for (const f of files) {
     const rel = posixRel(f);
     if (!rel.startsWith('video/')) continue;
     const size = statSync(f).size;
-    if (/\.(?:avif|mp4)$/i.test(rel) && size > VIDEO_FILE_MAX) problems.push(`${rel} is ${kb(size)}, over the ${kb(VIDEO_FILE_MAX)} a recording may take`);
+    if (/\.(?:mp4|avif)$/i.test(rel) && size > VIDEO_FILE_MAX) problems.push(`${rel} is ${kb(size)}, over the ${kb(VIDEO_FILE_MAX)} a video may take`);
     if (/\.jpe?g$/i.test(rel) && size > POSTER_FILE_MAX) problems.push(`${rel} is ${kb(size)}, over the ${kb(POSTER_FILE_MAX)} a poster may take`);
   }
   return {
     problems,
-    summary: `${animations} animation(s) as AVIF behind prefers-reduced-motion, posters sized; no <video>; recordings within ${kb(VIDEO_FILE_MAX)}, posters within ${kb(POSTER_FILE_MAX)}`,
+    summary: `${videos} video(s) muted, looping, inline, autoplay, preload=metadata, sized by their poster, with an AVIF fallback, behind js/motion.js; videos within ${kb(VIDEO_FILE_MAX)}, posters within ${kb(POSTER_FILE_MAX)}`,
   };
 });
 

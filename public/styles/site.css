@@ -146,7 +146,11 @@ p { margin: 0; }
 .hero-preview { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; }
 .hero-visual .frame-caption { font-size: 12px; }
 /* The recording; under reduced motion its poster is shown instead (js/motion.js also keeps the video from starting). */
-.hero-video img { display: block; width: 100%; height: auto; background: var(--paper); }
+.hero-video video, .hero-video img { display: block; width: 100%; height: auto; background: var(--paper); }
+.hero-video .hero-poster { display: none; }
+/* Never a play button: where autoplay is refused, js/motion.js swaps in the animated AVIF (.hero-anim). */
+.hero-video video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+@media (prefers-reduced-motion: reduce) { .hero-video video, .hero-video .hero-anim { display: none; } .hero-video .hero-poster { display: block; } }
 
 
 

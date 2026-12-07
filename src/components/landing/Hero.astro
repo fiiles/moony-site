@@ -22,10 +22,8 @@ const video = heroVideo(locale);
     </div>
     <figure class="hero-visual">
       <div class="frame hero-video">
-        <picture>
-          <source type="image/avif" media="(prefers-reduced-motion: no-preference)" srcset={video.src} />
-          <img src={video.poster} width={video.width} height={video.height} alt={t(locale, 'hero.alt')} decoding="async" fetchpriority="high" />
-        </picture>
+        <video src={video.src} poster={video.poster} width={video.width} height={video.height} autoplay muted loop playsinline preload="metadata" data-motion data-fallback={video.animation} aria-label={t(locale, 'hero.alt')}></video>
+        <img class="hero-poster" src={video.poster} width={video.width} height={video.height} alt={t(locale, 'hero.alt')} loading="lazy" decoding="async" />
       </div>
       <figcaption class="frame-caption">{t(locale, 'hero.caption')}</figcaption>
     </figure>

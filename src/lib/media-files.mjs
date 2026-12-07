@@ -19,9 +19,9 @@ export function jpegSize(bytes) {
   throw new Error('jpegSize: no frame header');
 }
 
-/** The recording a language shows: hero-loop-<code>.avif with hero-loop-<code>-poster.jpg when both exist, else the English pair. */
+/** The recording a language shows: hero-loop-<code>.mp4, its animated twin hero-loop-<code>.avif and hero-loop-<code>-poster.jpg when all three exist, else the English set. */
 export function heroFiles(locale, has) {
-  const own = has(`hero-loop-${locale}.avif`) && has(`hero-loop-${locale}-poster.jpg`);
+  const own = has(`hero-loop-${locale}.mp4`) && has(`hero-loop-${locale}.avif`) && has(`hero-loop-${locale}-poster.jpg`);
   const code = own ? locale : 'en';
-  return { locale: code, video: `hero-loop-${code}.avif`, poster: `hero-loop-${code}-poster.jpg` };
+  return { locale: code, video: `hero-loop-${code}.mp4`, animation: `hero-loop-${code}.avif`, poster: `hero-loop-${code}-poster.jpg` };
 }

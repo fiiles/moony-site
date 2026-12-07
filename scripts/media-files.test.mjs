@@ -32,13 +32,14 @@ test('jpegSize throws on a PNG and on a JPEG without a frame header', () => {
 });
 
 test('heroFiles takes the language pair when both files exist', () => {
-  assert.deepEqual(heroFiles('cs', () => true), { locale: 'cs', video: 'hero-loop-cs.avif', poster: 'hero-loop-cs-poster.jpg' });
+  assert.deepEqual(heroFiles('cs', () => true), { locale: 'cs', video: 'hero-loop-cs.mp4', animation: 'hero-loop-cs.avif', poster: 'hero-loop-cs-poster.jpg' });
 });
 
-test('heroFiles falls back to English when the video or the poster is missing', () => {
+test('heroFiles falls back to English when the video, the animation or the poster is missing', () => {
   const only = (files) => (f) => files.includes(f);
-  assert.equal(heroFiles('ja', only(['hero-loop-en.avif', 'hero-loop-en-poster.jpg'])).locale, 'en');
-  assert.equal(heroFiles('ja', only(['hero-loop-ja.avif'])).video, 'hero-loop-en.avif');
+  assert.equal(heroFiles('ja', only(['hero-loop-ja.mp4', 'hero-loop-ja-poster.jpg'])).animation, 'hero-loop-en.avif');
+  assert.equal(heroFiles('ja', only(['hero-loop-en.mp4', 'hero-loop-en-poster.jpg'])).locale, 'en');
+  assert.equal(heroFiles('ja', only(['hero-loop-ja.mp4'])).video, 'hero-loop-en.mp4');
   assert.equal(heroFiles('ja', only(['hero-loop-ja-poster.jpg'])).poster, 'hero-loop-en-poster.jpg');
 });
 
@@ -49,7 +50,7 @@ test('every registered language has its own recording and poster, all of one siz
   const sizes = new Set();
   for (const { code } of registry) {
     const files = heroFiles(code, (f) => existsSync(video(f)));
-    assert.equal(files.locale, code, `${code} falls back to English: public/video/hero-loop-${code}.avif or its poster is missing`);
+    assert.equal(files.locale, code, `${code} falls back to English: public/video/hero-loop-${code}.mp4, .avif or its poster is missing`);
     const { width, height } = jpegSize(readFileSync(video(files.poster)));
     sizes.add(`${width}x${height}`);
   }
