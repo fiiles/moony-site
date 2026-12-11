@@ -1,8 +1,8 @@
 ---
 title: "Changelog"
-sourceUrl: "https://github.com/fiiles/Moony/blob/v1.5.0/CHANGELOG.md"
-tag: "v1.5.0"
-fetchedAt: "2026-11-24T07:15:29.189Z"
+sourceUrl: "https://github.com/fiiles/Moony/blob/v1.6.0/CHANGELOG.md"
+tag: "v1.6.0"
+fetchedAt: "2026-12-11T11:53:34.646Z"
 ---
 
 All notable changes to Moony are documented in this file. The format follows
@@ -10,6 +10,76 @@ All notable changes to Moony are documented in this file. The format follows
 [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.6.0] - 2026-12-11
+
+### Added
+
+- **Android: sync as on the iPhone.** Before the phone first talks to a sync server on your home network it asks for the local network permission that Android 17 requires ("Nearby devices"); without it the server could not be reached at all. Sync is now tied to the phone it was set up on (a copy of the profile on another phone has to join again), and the Recovery Kit code is copied so that it stays out of the clipboard preview and is cleared after a minute.
+- **Balance history from a statement.** The import's last step can record the statement's balance and, for a CSV with a balance column, the balance of every day the statement proves, so the Overview can start at the statement's first day. A day is written only when all its transactions came from this import, the file lists its days in order and the statement's next line confirms the day's closing balance. A skipped day leaves a gap; a wrong point is still possible in rare cases (lines the import did not store that cancel each other out across a day boundary, a file that sorts each day's lines the other way round), as ADR 0038 lists under its known limits. Importing the same statement again changes nothing, and taking an import back never leaves an account without a balance. Balances you entered by hand are never replaced; the result says how many days were written, whether your own balance of the closing day stayed and how many days were left out. On the phone the statement's part of an account's balance line is dashed.
+- **Adding an investment.** One "Name or ticker" field finds shares and ETFs from two typed characters, and a typed ticker works without picking it, also offline. The purchase date is empty until you choose it (opened for a stock you follow, or to retry a first investment, it starts on today or the day you gave). Once you have an instrument and a day, Moony proposes that day's closing price, or the nearest earlier one within 14 days with its date, marked "proposed price" until you type over it; a link brings the proposal back and a price you typed is never replaced. For an investment you already hold, the currency is set to the one you hold it in and a price in another currency is never proposed. Below the fields it shows what the position is worth today and the gain since purchase, in the price's own currency. When prices cannot be loaded, type the price yourself. On the desktop Stocks page a link leads to the broker import. Looking up the price asks Yahoo Finance for that ticker's daily closes; see PRIVACY.md.
+- **Unknown CSV files** open on a short summary of the recognised columns when Moony is sure of them; **the import ends** on one line and "See where the money went"; the file step says where to get a statement.
+- **Projection on the phone.** From the Overview, a Projection screen shows where your net worth goes in 5, 10, 20 or 30 years (your choice, 20 to start), with the range of scenarios. Each asset class has a yearly growth rate and a monthly deposit: move the slider, or tap the value and type any rate or amount; a switch leaves the class out. What you set is saved shortly after the last change, into the same parameters the computer's projection dialog edits. When nothing grows or gets added, it offers three monthly amounts to try. The sample's Overview card asks the same question.
+
+### Changed
+
+- Undoing an import now also removes the balance records it wrote.
+- **Menu.** Projection sits right under Overview; stocks have their own group "Stocks & ETFs" with short labels; Cashflow planning moved to Money; the calculators have their own collapsed group.
+- **Charts open on a year** and remember the last range you picked on each screen of this device (desktop Overview; phone Overview, Assets, Finance, Stocks, Crypto, Other assets).
+- **Cashflow's running month** shows its figures "so far" with the days elapsed and no savings rate until it ends; the desktop links to the last full month. On the phone the sub-tab is now "Overview".
+- **Charts** have an even, light fill under the line instead of a fading gradient.
+- **A first day that leads somewhere.** Getting started now says what each step gives you and opens the task itself: the statement import over your account, the add-investment dialog, a first spending limit prefilled from what you usually spend. Protecting your data offers sync and a backup side by side. Empty Stocks and Bank accounts pages show a sample of what they will hold, and the Overview says how to fill in the past. On the phone, Getting started is the first thing on the Overview.
+- **A first run that leads with the sample.** The sample profile is the first card, with a small picture of what it shows and the screen's only dark button; your own profile is the second card, with its four steps listed. One sentence says the data is encrypted and stays on this computer, and the footer shows only the version.
+- **A shorter wizard, in a new order.** What to track (four areas, your main currency and banking country) → one first item (an account, an investment, a property or a loan, or none; the investment field searches instruments and also works offline with a typed ticker) → one name and a password → your recovery key. The e-mail and surname fields are gone, and the statement import is no longer part of the wizard: it is the first step of "Getting started" on the Overview. Nothing is saved until the profile exists. If the first item cannot be saved you still get in, see a message, and the Overview opens that item's dialog again (only the investment dialog is prefilled). The phone follows the same order and then asks about Face ID and a backup.
+- **"Accounts & cashflow" can be switched off.** All four areas are now optional, at least one stays on. With it off the money pages leave the menu, Getting started has no import or budget step, the Overview has no "Free cash", and on the phone Finance has no accounts section while Cashflow offers a button to turn the area back on. Nothing is deleted, and net worth still counts the cash. Existing profiles keep it on.
+- **The recovery key is confirmed with one checkbox** instead of retyping two groups, in the wizard on both platforms and in both places that change the password. The recovery screen's example shows the key's six groups.
+- **Unlock during the wizard.** If the app locks while the wizard is open after the profile exists (on the computer after the idle time, on the phone in the background), the unlock form shows in its place; after the unlock the wizard is back on the same step with what you entered, and what is left to save waits until then.
+- **Phone: a first run that leads with the sample.** The sample profile is the first choice, with a small picture of its Overview, and both choices fit on one screen of an ordinary phone. In the sample, the Overview card asks "Where the money goes", "How the stocks are doing" and "What twenty years bring" and opens the screen that answers each; a question is left out when the area it belongs to is switched off. An account without transactions offers "Import statement" as its first button, with "Update balance" and "Add transaction" in a row under it.
+- **Phone: Wealth and Finance as tiles.** Each asset class and each account is a tile, two in a row, with its name, one number and one labelled figure: the 30-day change for stocks, crypto and cash, the next coupon or maturity for bonds, your equity and share for real estate, this month's net for a current account, the rate of a savings account, the converted balance of a foreign one. Loans and policies are one-line rows with a name and one number, and when and how much is paid next is said once, under "Upcoming payments". Finance opens with the cash total, its change over the period you pick and the balance line, as Wealth opens with net worth. Wealth's bar has one colour per class with nothing folded into "Other classes". With more than one property, the Real estate tile opens a list of them. Stocks shows a lower chart and its three figures in one line, so more positions show without scrolling.
+- **Phone: Cashflow says each thing once.** An expense category is one line with its name and amount; with a limit, a second line holds the bar and what is left or how far over it is. Income and transfers are one line each. The spending plans are the tab's other view and no longer repeat in the report, and a category's share and pace moved to its own page.
+- **Phone: the same buttons in every header.** Add (+) comes first, then more (···), then the settings cog, on Overview, Finance, Cashflow and Wealth; the back button of Settings names the tab you came from.
+- **Phone: a tab with nothing to show leaves the tab bar.** Finance hides when accounts and liabilities are switched off, Cashflow when accounts are off, Wealth when investments, real estate and accounts are off.
+- **Stock positions start sorted by name**, A to Z, on the computer and the phone.
+
+### Fixed
+
+- **Android: the app no longer locks behind its own file picker or camera.** With the lock set to "Immediately" (or after a slow pick) Android locked Moony while you chose a file, took a photo or answered a permission prompt, and the import, photo or export was lost; the first scan of a pairing code also closed when the camera prompt appeared. Leaving the app locks it as before.
+- **The first item's purchase date** is checked against the UTC day, like every other date in the app.
+- **Allocation:** the folded slice is named by what it holds instead of "Other" next to "Other assets".
+- **Watchlist on a weekend** shows the last trading day's move with its date; the sample profile no longer shows 0.00 %.
+- **Phone:** "Free cash" uses the desktop's term.
+- **Sync: a device that joins shows what arrived.** A phone set up without bank accounts kept hiding the profile's accounts after it joined. Joining now switches on every area that has data; nothing is switched off.
+- **Lock screen:** the greeting uses your name only once the profile is known, never a name from an earlier profile.
+- **Security updates of dependencies.** `serde_json` 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659) and `serde` 1.0.230 (the previous release was yanked).
+
+## [1.5.1] - 2026-12-05
+
+### Added
+
+- **History status.** While Moony recalculates your net worth history, the phone says so under the
+  Overview and asset charts, and the desktop's data status now also counts the recalculation that
+  follows a sync. When the history is still another device's copy that this device has not
+  recalculated yet, both say that past days may differ.
+- **Demo profile on iPhone and Android.** The phone's first run now offers the same demo household
+  as the desktop. The demo is marked by a dashed "Sample" pill and an Overview card, can be reset
+  or exited from either, and never locks or notifies; Settings pages that need a real profile say
+  so. Creating your own profile removes it.
+
+### Fixed
+
+- **History right after joining a device.** A newly joined device showed the history copied from
+  the other device, possibly weeks old, until the app was locked and unlocked. It now
+  recalculates the history straight after the join, a repair or a re-sync.
+- **"Recalculating history" no longer sticks on the phone.** The note stayed after the
+  recalculation had finished when you had left the Overview in the meantime; it now checks again
+  whenever a screen shows it or the app comes back to the foreground. The note also shows on the
+  Assets screen.
+- **The same "Account balances" reminder on every device.** An account without a balance record
+  was dated differently on each synced device, so a reminder you had hidden on the Mac came back
+  on the phone. It is now dated by when the account was created, on every device, and a reminder
+  you had already hidden stays hidden.
+- **Security updates of dependencies.** `curve25519-dalek` 5.1.0 (RUSTSEC-2026-0620) and
+  `pin-project-lite` 0.2.19 (the previous release was yanked).
 
 ## [1.5.0] - 2026-11-23
 
@@ -929,7 +999,9 @@ local tool). Everything below is new to the public.
 - The updater only offers versions higher than the installed one, so a machine running an
   older 1.x build from the previous private repository must install 0.9.0 by hand.
 
-[Unreleased]: https://github.com/fiiles/Moony/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/fiiles/Moony/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/fiiles/Moony/compare/v1.5.1...v1.6.0
+[1.5.1]: https://github.com/fiiles/Moony/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/fiiles/Moony/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/fiiles/Moony/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/fiiles/Moony/compare/v1.3.0...v1.4.0

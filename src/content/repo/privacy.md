@@ -1,8 +1,8 @@
 ---
 title: "Privacy"
-sourceUrl: "https://github.com/fiiles/Moony/blob/v1.5.0/PRIVACY.md"
-tag: "v1.5.0"
-fetchedAt: "2026-11-24T07:15:29.189Z"
+sourceUrl: "https://github.com/fiiles/Moony/blob/v1.6.0/PRIVACY.md"
+tag: "v1.6.0"
+fetchedAt: "2026-12-11T11:53:34.646Z"
 ---
 
 Moony is a local-first app: **there is no account and no cloud.** Your financial records stay
@@ -75,7 +75,7 @@ updater plugin's own user agent, described in the GitHub row.
 
 | Service | What is sent | When | Can you avoid it? |
 | --- | --- | --- | --- |
-| **Yahoo Finance** (`query1.finance.yahoo.com`, `query2.finance.yahoo.com`, `fc.yahoo.com` and, for company logos, its image server `s.yimg.com`) | The ticker symbols of your stock positions and of the stocks you follow in Stock Monitor (also sent once per ticker to look up the company's logo; the image server is then asked for that logo's picture), search text you type, the symbols and ISINs of the securities in a stock CSV file you import (to find their Yahoo tickers), the Yahoo symbols of your crypto holdings (for example `BTC-USD`), the coin names or tickers you search for or that the app looks up to find a holding's Yahoo listing, and the date ranges needed for price history (which can reveal roughly when you started investing). Before company data is requested, the price library also fetches a session cookie from `fc.yahoo.com` and a one-time token ("crumb") from `query1.finance.yahoo.com`, and sends both back with that request. They are held in memory only while the refresh runs; Moony does not store them. | After unlocking (the first unlock of a day also asks for the daily closing prices of your stocks and crypto for the days that have ended; the first time, for your whole history), when you add or import stock transactions (the review step of a stock CSV import looks the file's securities up as it opens), when you open Stock Monitor or a stock position's detail (company data such as sector and P/E, at most once a day per ticker once Yahoo has answered; this is the only request that needs the cookie and token), when you add a crypto holding or search for a coin, when the app looks up the listing of a crypto holding that has none yet, when the history of a crypto holding is rebuilt, and when you refresh stale prices. | Yes — Moony works offline; prices can be set manually per position. Without refreshes the prices simply go stale. |
+| **Yahoo Finance** (`query1.finance.yahoo.com`, `query2.finance.yahoo.com`, `fc.yahoo.com` and, for company logos, its image server `s.yimg.com`) | The ticker symbols of your stock positions and of the stocks you follow in Stock Monitor (also sent once per ticker to look up the company's logo; the image server is then asked for that logo's picture), search text you type, the symbols and ISINs of the securities in a stock CSV file you import (to find their Yahoo tickers), the Yahoo symbols of your crypto holdings (for example `BTC-USD`), the coin names or tickers you search for or that the app looks up to find a holding's Yahoo listing, and the date ranges needed for price history (which can reveal roughly when you started investing). Before company data is requested, the price library also fetches a session cookie from `fc.yahoo.com` and a one-time token ("crumb") from `query1.finance.yahoo.com`, and sends both back with that request. They are held in memory only while the refresh runs; Moony does not store them. | After unlocking (the first unlock of a day also asks for the daily closing prices of your stocks and crypto for the days that have ended; the first time, for your whole history), when you add or import stock transactions (in the add-investment dialog, once an investment and a purchase day that is not in the future are set and your data does not yet hold both that day's finished closing price and a current price for that ticker, one request asks for its daily closes from two weeks before that day until today, to propose the price; it carries only the ticker and the date range, no amounts, and nothing from it is stored; for text you type yourself it is made only when the search shows no suggestions for it, after a pause, never while suggestions are showing; the dialog's search sends the text you type only while the dialog is open; the review step of a stock CSV import looks the file's securities up as it opens), when you open Stock Monitor or a stock position's detail (company data such as sector and P/E, at most once a day per ticker once Yahoo has answered; this is the only request that needs the cookie and token), when you add a crypto holding or search for a coin, when the app looks up the listing of a crypto holding that has none yet, when the history of a crypto holding is rebuilt, and when you refresh stale prices. | Yes — Moony works offline; prices can be set manually per position. Without refreshes the prices simply go stale. |
 | **Financial Modeling Prep** (`financialmodelingprep.com`, company logos only) | The ticker symbol of each stock position and followed stock that Yahoo Finance has no logo for, as part of the address of that logo's picture (for example `/image-stock/BRK-B.png`). Nothing else: no account, no key, no amounts. Index and currency symbols (such as `^GSPC` or `EURUSD=X`) are never sent. | After unlocking and after you add or follow a stock, at most once per ticker: a found logo is kept; a ticker without one is asked again after 30 days. | Only by not tracking stocks; there is no switch for logos. Without it, stocks Yahoo has no logo for show their initials. |
 | **European Central Bank** (`www.ecb.europa.eu`) | Nothing from your data; it is a download of the public daily reference rates. The ECB sees your IP address and the `Moony/<version>` user agent. | When exchange rates are stale. | Yes — rates then simply go stale. Currencies the ECB does not publish never get an automatic rate (Settings → General → Currency explains this). |
 | **Frankfurter** (`api.frankfurter.dev`, serves ECB historical rates) | The ISO codes of the currencies found in your data (accounts, transactions, stock and crypto positions and their quotes, properties, loans, bonds, insurance, budgets, your profile; the euro itself and currencies without a rate source are left out) and the date range still missing, which can reach back to your earliest dated record (a transaction, a purchase date, a loan start) minus ten days. | When you enter or import transactions in a currency whose history is missing, and on rate refresh. Best effort: failures are ignored. | Yes — without it historical conversions fall back to current rates. |
@@ -213,8 +213,9 @@ these differences.
   14 days"), never an amount; it can appear on the lock screen. The other reminders (data upkeep,
   backup) are generic. Each kind can be switched off in Settings → Notifications.
 - **Permissions:** the camera (photographing documents and properties, scanning sync pairing codes
-  and the Recovery Kit's QR code), Face ID, notifications and, on iOS, the local network (only when
-  sync reaches a server on your home network). Moony does not ask for access to your photo
+  and the Recovery Kit's QR code), Face ID or the fingerprint, notifications and the local network
+  (only when sync reaches a server on your home network; on Android 17 and later the permission
+  is called "Nearby devices"). Moony does not ask for access to your photo
   library; picking a photo goes through the system picker, which hands over only the photo you
   choose.
 - **When the app goes to the background** its screen is covered (a blur on iOS, a plain cover on
@@ -281,6 +282,6 @@ server because Moony has none.
 ## Questions and changes
 
 Questions about privacy: open a GitHub Discussion or issue. Vulnerabilities: please follow
-[SECURITY.md](https://github.com/fiiles/Moony/blob/v1.5.0/SECURITY.md) instead of filing a public issue. This document changes together
+[SECURITY.md](https://github.com/fiiles/Moony/blob/v1.6.0/SECURITY.md) instead of filing a public issue. This document changes together
 with the code; its history is in git, and notable changes are listed in
-[CHANGELOG.md](https://github.com/fiiles/Moony/blob/v1.5.0/CHANGELOG.md).
+[CHANGELOG.md](https://github.com/fiiles/Moony/blob/v1.6.0/CHANGELOG.md).

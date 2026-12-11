@@ -1,54 +1,54 @@
 {
-  "tag": "v1.5.0",
-  "version": "1.5.0",
-  "publishedAt": "2026-11-24",
-  "htmlUrl": "https://github.com/fiiles/Moony/releases/tag/v1.5.0",
+  "tag": "v1.6.0",
+  "version": "1.6.0",
+  "publishedAt": "2026-12-11",
+  "htmlUrl": "https://github.com/fiiles/Moony/releases/tag/v1.6.0",
   "assets": {
     "macArm": {
-      "name": "Moony_1.5.0_aarch64.dmg",
-      "url": "https://github.com/fiiles/Moony/releases/download/v1.5.0/Moony_1.5.0_aarch64.dmg",
-      "bytes": 25236512
+      "name": "Moony_1.6.0_aarch64.dmg",
+      "url": "https://github.com/fiiles/Moony/releases/download/v1.6.0/Moony_1.6.0_aarch64.dmg",
+      "bytes": 25370992
     },
     "macIntel": {
-      "name": "Moony_1.5.0_x64.dmg",
-      "url": "https://github.com/fiiles/Moony/releases/download/v1.5.0/Moony_1.5.0_x64.dmg",
-      "bytes": 27462819
+      "name": "Moony_1.6.0_x64.dmg",
+      "url": "https://github.com/fiiles/Moony/releases/download/v1.6.0/Moony_1.6.0_x64.dmg",
+      "bytes": 27631409
     },
     "windows": {
-      "name": "Moony_1.5.0_x64-setup.exe",
-      "url": "https://github.com/fiiles/Moony/releases/download/v1.5.0/Moony_1.5.0_x64-setup.exe",
-      "bytes": 23837669
+      "name": "Moony_1.6.0_x64-setup.exe",
+      "url": "https://github.com/fiiles/Moony/releases/download/v1.6.0/Moony_1.6.0_x64-setup.exe",
+      "bytes": 23936649
     },
     "appimage": {
-      "name": "Moony_1.5.0_amd64.AppImage",
-      "url": "https://github.com/fiiles/Moony/releases/download/v1.5.0/Moony_1.5.0_amd64.AppImage",
-      "bytes": 104290808
+      "name": "Moony_1.6.0_amd64.AppImage",
+      "url": "https://github.com/fiiles/Moony/releases/download/v1.6.0/Moony_1.6.0_amd64.AppImage",
+      "bytes": 104430072
     },
     "deb": {
-      "name": "Moony_1.5.0_amd64.deb",
-      "url": "https://github.com/fiiles/Moony/releases/download/v1.5.0/Moony_1.5.0_amd64.deb",
-      "bytes": 27705620
+      "name": "Moony_1.6.0_amd64.deb",
+      "url": "https://github.com/fiiles/Moony/releases/download/v1.6.0/Moony_1.6.0_amd64.deb",
+      "bytes": 27844226
     },
     "rpm": {
-      "name": "Moony-1.5.0-1.x86_64.rpm",
-      "url": "https://github.com/fiiles/Moony/releases/download/v1.5.0/Moony-1.5.0-1.x86_64.rpm",
-      "bytes": 27703539
+      "name": "Moony-1.6.0-1.x86_64.rpm",
+      "url": "https://github.com/fiiles/Moony/releases/download/v1.6.0/Moony-1.6.0-1.x86_64.rpm",
+      "bytes": 27849233
     },
     "appimageArm": {
-      "name": "Moony_1.5.0_aarch64.AppImage",
-      "url": "https://github.com/fiiles/Moony/releases/download/v1.5.0/Moony_1.5.0_aarch64.AppImage",
-      "bytes": 101104136
+      "name": "Moony_1.6.0_aarch64.AppImage",
+      "url": "https://github.com/fiiles/Moony/releases/download/v1.6.0/Moony_1.6.0_aarch64.AppImage",
+      "bytes": 101206536
     },
     "debArm": {
-      "name": "Moony_1.5.0_arm64.deb",
-      "url": "https://github.com/fiiles/Moony/releases/download/v1.5.0/Moony_1.5.0_arm64.deb",
-      "bytes": 26552802
+      "name": "Moony_1.6.0_arm64.deb",
+      "url": "https://github.com/fiiles/Moony/releases/download/v1.6.0/Moony_1.6.0_arm64.deb",
+      "bytes": 26685098
     },
     "rpmArm": {
-      "name": "Moony-1.5.0-1.aarch64.rpm",
-      "url": "https://github.com/fiiles/Moony/releases/download/v1.5.0/Moony-1.5.0-1.aarch64.rpm",
-      "bytes": 26556326
+      "name": "Moony-1.6.0-1.aarch64.rpm",
+      "url": "https://github.com/fiiles/Moony/releases/download/v1.6.0/Moony-1.6.0-1.aarch64.rpm",
+      "bytes": 26689960
     }
   },
-  "fetchedAt": "2026-11-24T07:15:29.189Z"
+  "fetchedAt": "2026-12-11T11:53:34.646Z"
 }
